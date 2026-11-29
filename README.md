@@ -106,6 +106,7 @@ nav button{flex:1;background:transparent;color:#365747;font-size:11px;padding:7p
 
 <div id="appShell" class="hidden">
 <main>
+
 <section id="home" class="page active">
 <div class="card">
 <h2>📱 মোবাইল নম্বর</h2>
@@ -139,7 +140,7 @@ nav button{flex:1;background:transparent;color:#365747;font-size:11px;padding:7p
 <h2>💳 পেমেন্ট মাধ্যম নির্বাচন করুন</h2><div id="selectedOfferInfo"></div>
 <div class="payment-grid">
 <div class="pay-option" onclick="selectPayment('bKash')"><div class="pay-logo bkash">bKash</div>বিকাশ</div>
-<div class="pay-option" onclick="selectPayment('Nagad')"><div class="pay-logo nagad">নগদ</div>নগদ</div>
+<div class="pay-option" onclick="selectPayment('Nagad')"><div class="pay-logo nagad">Nagad</div>নগদ</div>
 <div class="pay-option" onclick="selectPayment('Rocket')"><div class="pay-logo rocket">Rocket</div>রকেট</div>
 </div>
 <div id="paymentDetails" class="hidden">
@@ -180,6 +181,7 @@ nav button{flex:1;background:transparent;color:#365747;font-size:11px;padding:7p
 </div>
 </div>
 </section>
+
 </main>
 
 <nav>
@@ -193,8 +195,10 @@ nav button{flex:1;background:transparent;color:#365747;font-size:11px;padding:7p
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
 import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signOut,setPersistence,browserLocalPersistence} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import {getFirestore,collection,addDoc,query,orderBy,onSnapshot,doc,setDoc,updateDoc,where,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+import {getFirestore,collection,addDoc,query,orderBy,onSnapshot,doc,setDoc,updateDoc,deleteDoc,where,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig={
 apiKey:"AIzaSyCxCr4NkVhnFi2cFRcvA9v8Djr1Df9_76Y",
@@ -224,10 +228,12 @@ function watch(ref,cb){
 const unsub=onSnapshot(ref,cb,e=>{console.error(e);alert("Firebase সমস্যা: "+e.message);});
 unsubs.push(unsub);
 }
+
 function statusLabel(status){
 const labels={Pending:"অপেক্ষমাণ",Processing:"প্রসেসিং হচ্ছে",Successful:"সম্পন্ন",Cancelled:"বাতিল"};
 return labels[status]||status||"অপেক্ষমাণ";
 }
+
 function statusClass(status){
 return status==="Successful"?"success":status==="Cancelled"?"cancel":status==="Processing"?"processing":"";
 }
@@ -257,37 +263,70 @@ try{await signOut(auth);location.reload();}catch(e){alert("লগআউট ক�
 };
 
 await setPersistence(auth,browserLocalPersistence);
+
 onAuthStateChanged(auth,user=>{
 const isGoogleUser=!!user&&!user.isAnonymous&&user.providerData.some(p=>p.providerId==="google.com");
 if(isGoogleUser){
-uid=user.uid;$("authScreen").classList.add("hidden");$("appShell").classList.remove("hidden");$("logoutBtn").classList.remove("hidden");
+uid=user.uid;
+$("authScreen").classList.add("hidden");
+$("appShell").classList.remove("hidden");
+$("logoutBtn").classList.remove("hidden");
 if(!appStarted){appStarted=true;startApp();}
 }else{
-uid=null;$("appShell").classList.add("hidden");$("authScreen").classList.remove("hidden");$("logoutBtn").classList.add("hidden");
-appStarted=false;adminUnlocked=false;
-unsubs.forEach(unsub=>unsub());unsubs=[];
-$("adminGate").classList.remove("hidden");$("adminArea").classList.add("hidden");
+uid=null;
+$("appShell").classList.add("hidden");
+$("authScreen").classList.remove("hidden");
+$("logoutBtn").classList.add("hidden");
+appStarted=false;
+adminUnlocked=false;
+unsubs.forEach(unsub=>unsub());
+unsubs=[];
+$("adminGate").classList.remove("hidden");
+$("adminArea").classList.add("hidden");
 }
 });
 
 function startApp(){
-watch(collection(db,"offers"),s=>{offers=s.docs.map(d=>({id:d.id,...d.data()}));renderOffers();renderHomeOffers();renderAdminOffers();});
-watch(doc(db,"settings","notice"),s=>{$("notice").innerText=s.exists()?s.data().text:"FN Telecom-এ আপনাকে স্বাগতম।";});
+watch(collection(db,"offers"),s=>{
+offers=s.docs.map(d=>({id:d.id,...d.data()}));
+renderOffers();
+renderHomeOffers();
+renderAdminOffers();
+});
+
+watch(doc(db,"settings","notice"),s=>{
+$("notice").innerText=s.exists()?s.data().text:"FN Telecom-এ আপনাকে স্বাগতম।";
+});
+
 watch(query(collection(db,"orders"),where("sessionId","==",uid)),s=>{
 const myOrders=s.docs.map(d=>({id:d.id,...d.data()}));
 myOrders.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+
 $("orderStatus").innerHTML=myOrders.map(x=>`
-<div class="entry"><b>📦 ${esc(x.offer)}</b> <span class="tag ${statusClass(x.status)}">${esc(statusLabel(x.status))}</span>
-<br><span class="hint">অর্ডার আইডি: ${esc(x.id)}</span><br>মোবাইল নম্বর: ${esc(x.phone)}<br>অপারেটর: ${esc(x.operator)}
-<br>মূল্য: ৳${money(x.price)}<br>পেমেন্ট মাধ্যম: ${esc(x.paymentMethod||"-")}
+<div class="entry">
+<b>📦 ${esc(x.offer)}</b>
+<span class="tag ${statusClass(x.status)}">${esc(statusLabel(x.status))}</span>
+<br><span class="hint">অর্ডার আইডি: ${esc(x.id)}</span>
+<br>মোবাইল নম্বর: ${esc(x.phone)}
+<br>অপারেটর: ${esc(x.operator)}
+<br>মূল্য: ৳${money(x.price)}
+<br>পেমেন্ট মাধ্যম: ${esc(x.paymentMethod||"-")}
 <br>পেমেন্ট নম্বরের শেষ ৪ সংখ্যা: ${esc(x.senderLast4||"-")}
-<br>পেমেন্ট যাচাই: ${esc(x.paymentStatus||"যাচাই অপেক্ষমাণ")}</div>`).join("")||"এখনো কোনো অর্ডার করা হয়নি।";
+<br>পেমেন্ট যাচাই: ${esc(x.paymentStatus||"যাচাই অপেক্ষমাণ")}
+</div>`).join("")||"এখনো কোনো অর্ডার করা হয়নি।";
 });
+
 watch(query(collection(db,"messages"),orderBy("createdAt","desc")),s=>{
 const mine=s.docs.filter(d=>d.data().sessionId===uid);
-$("myReplies").innerHTML=mine.map(d=>{const x=d.data();return `
-<div class="entry"><b>আপনার মেসেজ:</b> ${esc(x.message)}<br><span class="tag">${esc(x.status||"পাঠানো হয়েছে")}</span>
-${x.reply?`<br><b>অ্যাডমিনের উত্তর:</b> ${esc(x.reply)}`:"<br><span class='hint'>উত্তরের অপেক্ষায়...</span>"}</div>`;}).join("")||"এখনো কোনো মেসেজ পাঠাননি।";
+$("myReplies").innerHTML=mine.map(d=>{
+const x=d.data();
+return `
+<div class="entry">
+<b>আপনার মেসেজ:</b> ${esc(x.message)}
+<br><span class="tag">${esc(x.status||"পাঠানো হয়েছে")}</span>
+${x.reply?`<br><b>অ্যাডমিনের উত্তর:</b> ${esc(x.reply)}`:"<br><span class='hint'>উত্তরের অপেক্ষায়...</span>"}
+</div>`;
+}).join("")||"এখনো কোনো মেসেজ পাঠাননি।";
 });
 }
 
@@ -296,127 +335,308 @@ document.querySelectorAll("#appShell .page").forEach(p=>p.classList.remove("acti
 $(id).classList.add("active");
 };
 
-window.pickOperator=op=>{$("filter").value=op;showPage("offers");renderOffers();};
+window.pickOperator=op=>{
+$("filter").value=op;
+showPage("offers");
+renderOffers();
+};
 
-/* Offer cards: every offer button now says অফার কিনুন */
+/* Offer cards */
 function offerCard(o){
-return `<div class="offer"><strong>${esc(o.name)}</strong><br>অপারেটর: ${esc(o.operator)}
-<br>মেয়াদ: ${esc(o.validity)}<br>মূল্য: ৳${money(o.price)}
-<br><button onclick="placeOrder('${o.id}')">অফার কিনুন</button></div>`;
+return `<div class="offer">
+<strong>${esc(o.name)}</strong>
+<br>অপারেটর: ${esc(o.operator)}
+<br>মেয়াদ: ${esc(o.validity)}
+<br>মূল্য: ৳${money(o.price)}
+<br><button onclick="placeOrder('${o.id}')">অফার কিনুন</button>
+</div>`;
 }
+
 window.renderOffers=()=>{
 const f=$("filter").value;
 $("offerList").innerHTML=offers.filter(o=>o.active!==false&&(f==="all"||o.operator===f)).map(offerCard).join("")||"কোনো অফার নেই।";
 };
+
 function renderHomeOffers(){
 $("homeOffers").innerHTML=offers.filter(o=>o.active!==false).slice(0,3).map(offerCard).join("")||"এখনো কোনো অফার যোগ করা হয়নি।";
 }
 
 window.placeOrder=id=>{
-const o=offers.find(x=>x.id===id&&x.active!==false),phone=$("mobile").value.trim();
+const o=offers.find(x=>x.id===id&&x.active!==false);
+const phone=$("mobile").value.trim();
+
 if(!o){alert("এই অফারটি বর্তমানে চালু নেই।");return;}
-if(!/^01[3-9]\d{8}$/.test(phone)){alert("সঠিক ১১ ডিজিটের মোবাইল নম্বর লিখুন।");showPage("home");return;}
-pendingOffer=o;pendingPhone=phone;selectedPaymentMethod="";
-$("paymentPanel").classList.remove("hidden");$("paymentDetails").classList.add("hidden");
-$("selectedOfferInfo").innerHTML=`<p><b>অফার:</b> ${esc(o.name)}</p><p><b>অপারেটর:</b> ${esc(o.operator)}</p><p><b>মোবাইল নম্বর:</b> ${esc(phone)}</p><p><b>মোট মূল্য:</b> ৳${money(o.price)}</p>`;
-document.querySelectorAll(".pay-option").forEach(x=>x.classList.remove("selected"));showPage("orders");
+if(!/^01[3-9]\d{8}$/.test(phone)){
+alert("সঠিক ১১ ডিজিটের মোবাইল নম্বর লিখুন।");
+showPage("home");
+return;
+}
+
+pendingOffer=o;
+pendingPhone=phone;
+selectedPaymentMethod="";
+
+$("paymentPanel").classList.remove("hidden");
+$("paymentDetails").classList.add("hidden");
+
+$("selectedOfferInfo").innerHTML=`
+<p><b>অফার:</b> ${esc(o.name)}</p>
+<p><b>অপারেটর:</b> ${esc(o.operator)}</p>
+<p><b>মোবাইল নম্বর:</b> ${esc(phone)}</p>
+<p><b>মোট মূল্য:</b> ৳${money(o.price)}</p>`;
+
+document.querySelectorAll(".pay-option").forEach(x=>x.classList.remove("selected"));
+showPage("orders");
 };
 
 window.selectPayment=method=>{
 if(!pendingOffer)return;
+
 selectedPaymentMethod=method;
 document.querySelectorAll(".pay-option").forEach(x=>x.classList.remove("selected"));
+
 const index={bKash:0,Nagad:1,Rocket:2}[method];
 document.querySelectorAll(".pay-option")[index].classList.add("selected");
-$("receiverNumber").innerText=paymentNumbers[method];$("paymentAmount").innerText="৳"+money(pendingOffer.price);
+
+$("receiverNumber").innerText=paymentNumbers[method];
+$("paymentAmount").innerText="৳"+money(pendingOffer.price);
 $("paymentDetails").classList.remove("hidden");
 };
+
 window.copyReceiver=async()=>{
-try{await navigator.clipboard.writeText(paymentNumbers[selectedPaymentMethod]);alert("পেমেন্ট নম্বর কপি হয়েছে.");}
-catch(e){alert("নম্বরটি হাতে কপি করুন: "+paymentNumbers[selectedPaymentMethod]);}
+try{
+await navigator.clipboard.writeText(paymentNumbers[selectedPaymentMethod]);
+alert("পেমেন্ট নম্বর কপি হয়েছে.");
+}catch(e){
+alert("নম্বরটি হাতে কপি করুন: "+paymentNumbers[selectedPaymentMethod]);
+}
 };
 
 window.submitPayment=async()=>{
 if(!pendingOffer||!selectedPaymentMethod)return;
+
 const last4=$("senderLast4").value.trim();
-if(!/^\d{4}$/.test(last4)){alert("টাকা পাঠানো মোবাইল নম্বরের শেষ ৪টি সংখ্যা লিখুন।");return;}
-const btn=$("submitPayment");btn.disabled=true;btn.innerText="জমা হচ্ছে...";
+if(!/^\d{4}$/.test(last4)){
+alert("টাকা পাঠানো মোবাইল নম্বরের শেষ ৪টি সংখ্যা লিখুন।");
+return;
+}
+
+const btn=$("submitPayment");
+btn.disabled=true;
+btn.innerText="জমা হচ্ছে...";
+
 try{
-await addDoc(collection(db,"orders"),{sessionId:uid,phone:pendingPhone,offer:pendingOffer.name,operator:pendingOffer.operator,price:Number(pendingOffer.price),paymentMethod:selectedPaymentMethod,receiverNumber:paymentNumbers[selectedPaymentMethod],senderLast4:last4,paymentStatus:"Verification Pending",status:"Pending",createdAt:serverTimestamp()});
-$("paymentPanel").classList.add("hidden");$("senderLast4").value="";pendingOffer=null;selectedPaymentMethod="";
-btn.disabled=false;btn.innerText="পেমেন্ট তথ্য জমা দিন";
+await addDoc(collection(db,"orders"),{
+sessionId:uid,
+phone:pendingPhone,
+offer:pendingOffer.name,
+operator:pendingOffer.operator,
+price:Number(pendingOffer.price),
+paymentMethod:selectedPaymentMethod,
+receiverNumber:paymentNumbers[selectedPaymentMethod],
+senderLast4:last4,
+paymentStatus:"Verification Pending",
+status:"Pending",
+createdAt:serverTimestamp()
+});
+
+$("paymentPanel").classList.add("hidden");
+$("senderLast4").value="";
+pendingOffer=null;
+selectedPaymentMethod="";
+btn.disabled=false;
+btn.innerText="পেমেন্ট তথ্য জমা দিন";
+
 alert("আপনার অর্ডার জমা হয়েছে। অর্ডারের অবস্থা এই পেজে স্বয়ংক্রিয়ভাবে দেখা যাবে।");
-}catch(e){alert("অর্ডার জমা হয়নি: "+e.message);btn.disabled=false;btn.innerText="পেমেন্ট তথ্য জমা দিন";}
+
+}catch(e){
+alert("অর্ডার জমা হয়নি: "+e.message);
+btn.disabled=false;
+btn.innerText="পেমেন্ট তথ্য জমা দিন";
+}
 };
 
 window.sendCustomerMessage=async()=>{
-const name=$("customerName").value.trim(),phone=$("customerPhone").value.trim(),message=$("customerMessage").value.trim();
-if(!name||!/^01[3-9]\d{8}$/.test(phone)||message.length<2){$("sendStatus").innerText="নাম, সঠিক নম্বর ও মেসেজ লিখুন।";return;}
+const name=$("customerName").value.trim();
+const phone=$("customerPhone").value.trim();
+const message=$("customerMessage").value.trim();
+
+if(!name||!/^01[3-9]\d{8}$/.test(phone)||message.length<2){
+$("sendStatus").innerText="নাম, সঠিক নম্বর ও মেসেজ লিখুন।";
+return;
+}
+
 try{
-await addDoc(collection(db,"messages"),{sessionId:uid,name,phone,message,status:"নতুন",reply:"",createdAt:serverTimestamp()});
-$("customerMessage").value="";$("sendStatus").innerText="আপনার মেসেজ পাঠানো হয়েছে।";
-}catch(e){$("sendStatus").innerText="মেসেজ পাঠানো যায়নি: "+e.message;}
+await addDoc(collection(db,"messages"),{
+sessionId:uid,name,phone,message,
+status:"নতুন",reply:"",
+createdAt:serverTimestamp()
+});
+$("customerMessage").value="";
+$("sendStatus").innerText="আপনার মেসেজ পাঠানো হয়েছে।";
+}catch(e){
+$("sendStatus").innerText="মেসেজ পাঠানো যায়নি: "+e.message;
+}
 };
 
 window.unlockAdmin=()=>{
-if($("adminPin").value!==ADMIN_PIN){$("pinError").innerText="PIN সঠিক নয়।";return;}
-adminUnlocked=true;$("adminGate").classList.add("hidden");$("adminArea").classList.remove("hidden");loadAdmin();renderAdminOffers();
+if($("adminPin").value!==ADMIN_PIN){
+$("pinError").innerText="PIN সঠিক নয়।";
+return;
+}
+
+adminUnlocked=true;
+$("adminGate").classList.add("hidden");
+$("adminArea").classList.remove("hidden");
+loadAdmin();
+renderAdminOffers();
 };
 
 function loadAdmin(){
+
 watch(query(collection(db,"messages"),orderBy("createdAt","desc")),s=>{
-$("adminMessages").innerHTML=s.docs.map(d=>{const x=d.data();return `
-<div class="entry"><b>${esc(x.name)}</b> · ${esc(x.phone)}<br>${esc(x.message)}
-<br><span class="tag">${esc(x.status||"নতুন")}</span>${x.reply?`<br><b>আগের উত্তর:</b> ${esc(x.reply)}`:""}
+$("adminMessages").innerHTML=s.docs.map(d=>{
+const x=d.data();
+return `
+<div class="entry">
+<b>${esc(x.name)}</b> · ${esc(x.phone)}
+<br>${esc(x.message)}
+<br><span class="tag">${esc(x.status||"নতুন")}</span>
+${x.reply?`<br><b>আগের উত্তর:</b> ${esc(x.reply)}`:""}
 <textarea id="reply_${d.id}" placeholder="কাস্টমারকে উত্তর লিখুন">${esc(x.reply||"")}</textarea>
-<button onclick="replyMessage('${d.id}')">উত্তর পাঠান</button></div>`;}).join("")||"কোনো মেসেজ নেই।";
+<button onclick="replyMessage('${d.id}')">উত্তর পাঠান</button>
+</div>`;
+}).join("")||"কোনো মেসেজ নেই।";
 });
+
 watch(query(collection(db,"orders"),orderBy("createdAt","desc")),s=>{
-$("adminOrders").innerHTML=s.docs.map(d=>{const x=d.data();return `
-<div class="entry"><b>📦 ${esc(x.offer)}</b><br>অর্ডার আইডি: ${esc(d.id)}<br>কাস্টমারের নম্বর: ${esc(x.phone)}
-<br>অপারেটর: ${esc(x.operator)}<br>অফারের মূল্য: ৳${money(x.price)}<hr><b>💳 পেমেন্ট তথ্য</b>
-<br>মাধ্যম: ${esc(x.paymentMethod||"পুরোনো অর্ডার")}<br>পেমেন্ট নম্বরের শেষ ৪ সংখ্যা: <b>${esc(x.senderLast4||"-")}</b>
-<br>যে নম্বরে পাঠিয়েছে: ${esc(x.receiverNumber||"-")}<br>পেমেন্ট যাচাই: ${esc(x.paymentStatus||"-")}
-<br>অর্ডারের অবস্থা: <span class="tag ${statusClass(x.status)}">${esc(statusLabel(x.status))}</span><br><br>
+$("adminOrders").innerHTML=s.docs.map(d=>{
+const x=d.data();
+
+return `
+<div class="entry">
+<b>📦 ${esc(x.offer)}</b>
+<br>অর্ডার আইডি: ${esc(d.id)}
+<br>কাস্টমারের নম্বর: ${esc(x.phone)}
+<br>অপারেটর: ${esc(x.operator)}
+<br>অফারের মূল্য: ৳${money(x.price)}
+<hr>
+<b>💳 পেমেন্ট তথ্য</b>
+<br>মাধ্যম: ${esc(x.paymentMethod||"পুরোনো অর্ডার")}
+<br>পেমেন্ট নম্বরের শেষ ৪ সংখ্যা: <b>${esc(x.senderLast4||"-")}</b>
+<br>যে নম্বরে পাঠিয়েছে: ${esc(x.receiverNumber||"-")}
+<br>পেমেন্ট যাচাই: ${esc(x.paymentStatus||"-")}
+<br>অর্ডারের অবস্থা:
+<span class="tag ${statusClass(x.status)}">${esc(statusLabel(x.status))}</span>
+<br><br>
+
 <button class="orange" onclick="setOrderStatus('${d.id}','Processing')">⏳ প্রসেসিং</button>
+
 <button onclick="setOrderStatus('${d.id}','Successful')">✅ টাকা যাচাই করে MB পাঠানো হয়েছে</button>
-<button class="red" onclick="setOrderStatus('${d.id}','Cancelled')">❌ বাতিল</button></div>`;}).join("")||"কোনো অর্ডার নেই।";
+
+<button class="red" onclick="setOrderStatus('${d.id}','Cancelled')">❌ বাতিল</button>
+
+<button class="red" onclick="deleteOrder('${d.id}')">🗑️ স্থায়ীভাবে ডিলিট</button>
+
+</div>`;
+}).join("")||"কোনো অর্ডার নেই।";
 });
 }
 
 window.replyMessage=async id=>{
 if(!adminUnlocked)return;
-const reply=$("reply_"+id).value.trim();if(!reply)return alert("উত্তর লিখুন।");
-try{await updateDoc(doc(db,"messages",id),{reply,status:"উত্তর দেওয়া হয়েছে",repliedAt:serverTimestamp()});alert("উত্তর পাঠানো হয়েছে।");}
-catch(e){alert(e.message);}
+
+const reply=$("reply_"+id).value.trim();
+if(!reply)return alert("উত্তর লিখুন।");
+
+try{
+await updateDoc(doc(db,"messages",id),{
+reply,
+status:"উত্তর দেওয়া হয়েছে",
+repliedAt:serverTimestamp()
+});
+alert("উত্তর পাঠানো হয়েছে।");
+}catch(e){
+alert(e.message);
+}
 };
 
 window.setOrderStatus=async(id,status)=>{
 if(!adminUnlocked)return;
+
 if(status==="Successful"&&!confirm("পেমেন্টের টাকা যাচাই করে MB পাঠানো হয়েছে কি?"))return;
 if(status==="Cancelled"&&!confirm("এই অর্ডার বাতিল করবেন?"))return;
+
 try{
 const changes={status,updatedAt:serverTimestamp()};
-if(status==="Successful"){changes.paymentStatus="Verified";changes.completedAt=serverTimestamp();}
-if(status==="Cancelled")changes.cancelledAt=serverTimestamp();
-await updateDoc(doc(db,"orders",id),changes);alert("অর্ডারের অবস্থা আপডেট হয়েছে।");
-}catch(e){alert(e.message);}
+
+if(status==="Successful"){
+changes.paymentStatus="Verified";
+changes.completedAt=serverTimestamp();
+}
+
+if(status==="Cancelled"){
+changes.cancelledAt=serverTimestamp();
+}
+
+await updateDoc(doc(db,"orders",id),changes);
+alert("অর্ডারের অবস্থা আপডেট হয়েছে।");
+
+}catch(e){
+alert(e.message);
+}
+};
+
+/* NEW: Permanently delete order */
+window.deleteOrder=async id=>{
+if(!adminUnlocked)return;
+
+const confirmed=confirm(
+"সতর্কতা!\n\nএই অর্ডারটি স্থায়ীভাবে ডিলিট করবেন?\nডিলিট করলে এটি আর ফেরত আনা যাবে না।"
+);
+
+if(!confirmed)return;
+
+try{
+await deleteDoc(doc(db,"orders",id));
+alert("অর্ডারটি স্থায়ীভাবে ডিলিট হয়েছে।");
+}catch(e){
+alert("অর্ডার ডিলিট করা যায়নি: "+e.message);
+}
 };
 
 window.addOffer=async()=>{
 if(!adminUnlocked)return;
-const name=$("newOfferName").value.trim(),price=Number($("newOfferPrice").value),validity=$("newOfferValidity").value.trim(),operator=$("newOperator").value;
+
+const name=$("newOfferName").value.trim();
+const price=Number($("newOfferPrice").value);
+const validity=$("newOfferValidity").value.trim();
+const operator=$("newOperator").value;
+
 if(!name||price<=0||!validity)return alert("সব তথ্য পূরণ করুন।");
+
 try{
-await addDoc(collection(db,"offers"),{name,price,validity,operator,active:true,createdAt:serverTimestamp()});
-$("newOfferName").value="";$("newOfferPrice").value="";$("newOfferValidity").value="";
-alert("অফার যোগ হয়েছে।");
-}catch(e){alert(e.message);}
+await addDoc(collection(db,"offers"),{
+name,price,validity,operator,
+active:true,
+createdAt:serverTimestamp()
+});
+
+$("newOfferName").value="";
+$("newOfferPrice").value="";
+$("newOfferValidity").value="";
+
+alert("অফার যোগ হয়েছে.");
+
+}catch(e){
+alert(e.message);
+}
 };
 
-/* Admin offer management: edit, deactivate and restore */
+/* Admin offer management */
 function renderAdminOffers(){
 if(!adminUnlocked)return;
+
 $("adminOfferList").innerHTML=offers.map(o=>`
 <div class="entry">
 <b>${esc(o.name)}</b> · ${esc(o.operator)} · ৳${money(o.price)}
@@ -432,67 +652,133 @@ ${o.active===false
 
 window.editOffer=async id=>{
 if(!adminUnlocked)return;
-const o=offers.find(x=>x.id===id);if(!o)return;
-const name=prompt("অফারের নতুন নাম লিখুন:",o.name);if(name===null)return;
-const price=prompt("অফারের নতুন মূল্য লিখুন:",o.price);if(price===null)return;
-const validity=prompt("অফারের নতুন মেয়াদ লিখুন:",o.validity);if(validity===null)return;
-const operator=prompt("অপারেটর লিখুন: GP, Banglalink, Robi, Airtel, Teletalk",o.operator);if(operator===null)return;
+
+const o=offers.find(x=>x.id===id);
+if(!o)return;
+
+const name=prompt("অফারের নতুন নাম লিখুন:",o.name);
+if(name===null)return;
+
+const price=prompt("অফারের নতুন মূল্য লিখুন:",o.price);
+if(price===null)return;
+
+const validity=prompt("অফারের নতুন মেয়াদ লিখুন:",o.validity);
+if(validity===null)return;
+
+const operator=prompt("অপারেটর লিখুন: GP, Banglalink, Robi, Airtel, Teletalk",o.operator);
+if(operator===null)return;
+
 const allowed=["GP","Banglalink","Robi","Airtel","Teletalk"];
+
 if(!name.trim()||!Number.isFinite(Number(price))||Number(price)<=0||!validity.trim()||!allowed.includes(operator.trim())){
-alert("সঠিক তথ্য দিন।");return;
+alert("সঠিক তথ্য দিন।");
+return;
 }
+
 try{
-await updateDoc(doc(db,"offers",id),{name:name.trim(),price:Number(price),validity:validity.trim(),operator:operator.trim(),updatedAt:serverTimestamp()});
+await updateDoc(doc(db,"offers",id),{
+name:name.trim(),
+price:Number(price),
+validity:validity.trim(),
+operator:operator.trim(),
+updatedAt:serverTimestamp()
+});
 alert("অফার সফলভাবে এডিট হয়েছে।");
-}catch(e){alert("এডিট করা যায়নি: "+e.message);}
+}catch(e){
+alert("এডিট করা যায়নি: "+e.message);
+}
 };
 
 window.removeOffer=async id=>{
 if(!adminUnlocked||!confirm("এই অফারটি গ্রাহকদের তালিকা থেকে বন্ধ করবেন?"))return;
-try{await updateDoc(doc(db,"offers",id),{active:false,updatedAt:serverTimestamp()});alert("অফারটি বাতিল করা হয়েছে।");}
-catch(e){alert("অফার বন্ধ করা যায়নি: "+e.message);}
+
+try{
+await updateDoc(doc(db,"offers",id),{
+active:false,
+updatedAt:serverTimestamp()
+});
+alert("অফারটি বাতিল করা হয়েছে।");
+}catch(e){
+alert("অফার বন্ধ করা যায়নি: "+e.message);
+}
 };
 
 window.restoreOffer=async id=>{
 if(!adminUnlocked||!confirm("অফারটি আবার চালু করবেন?"))return;
-try{await updateDoc(doc(db,"offers",id),{active:true,updatedAt:serverTimestamp()});alert("অফারটি আবার চালু হয়েছে।");}
-catch(e){alert("অফার চালু করা যায়নি: "+e.message);}
+
+try{
+await updateDoc(doc(db,"offers",id),{
+active:true,
+updatedAt:serverTimestamp()
+});
+alert("অফারটি আবার চালু হয়েছে।");
+}catch(e){
+alert("অফার চালু করা যায়নি: "+e.message);
+}
 };
 
 window.saveNotice=async()=>{
 if(!adminUnlocked)return;
-const text=$("newNotice").value.trim();if(!text)return alert("নোটিশ লিখুন।");
-try{await setDoc(doc(db,"settings","notice"),{text,updatedAt:serverTimestamp()});alert("নোটিশ প্রকাশ হয়েছে।");}
-catch(e){alert(e.message);}
+
+const text=$("newNotice").value.trim();
+if(!text)return alert("নোটিশ লিখুন।");
+
+try{
+await setDoc(doc(db,"settings","notice"),{
+text,
+updatedAt:serverTimestamp()
+});
+alert("নোটিশ প্রকাশ হয়েছে।");
+}catch(e){
+alert(e.message);
+}
 };
 
 /* PWA: Service Worker registration */
 if("serviceWorker" in navigator){
-window.addEventListener("load",()=>{navigator.serviceWorker.register("./service-worker.js").catch(error=>console.error("Service Worker registration failed:",error));});
+window.addEventListener("load",()=>{
+navigator.serviceWorker.register("./service-worker.js").catch(error=>console.error("Service Worker registration failed:",error));
+});
 }
+
 /* PWA: Install prompt */
 let deferredPrompt=null;
 const installBtn=document.getElementById("installBtn");
+
 window.addEventListener("beforeinstallprompt",event=>{
-event.preventDefault();deferredPrompt=event;if(installBtn)installBtn.style.display="inline-block";
+event.preventDefault();
+deferredPrompt=event;
+if(installBtn)installBtn.style.display="inline-block";
 });
+
 if(installBtn){
 installBtn.addEventListener("click",async()=>{
 if(!deferredPrompt)return;
-deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;installBtn.style.display="none";
+deferredPrompt.prompt();
+await deferredPrompt.userChoice;
+deferredPrompt=null;
+installBtn.style.display="none";
 });
 }
-window.addEventListener("appinstalled",()=>{if(installBtn)installBtn.style.display="none";});
 
-/* Arabic Welcome Splash: hide after 3 seconds */
+window.addEventListener("appinstalled",()=>{
+if(installBtn)installBtn.style.display="none";
+});
+
+/* Arabic Welcome Splash */
 const showWelcomeSplash=()=>{
 setTimeout(()=>{
 const splash=document.getElementById("welcomeSplash");
-if(splash){splash.classList.add("hide");setTimeout(()=>splash.remove(),850);}
+if(splash){
+splash.classList.add("hide");
+setTimeout(()=>splash.remove(),850);
+}
 },3000);
 };
+
 if(document.readyState==="complete")showWelcomeSplash();
 else window.addEventListener("load",showWelcomeSplash,{once:true});
+
 </script>
 </body>
 </html>
