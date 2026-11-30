@@ -27,8 +27,40 @@ button.secondary{background:#eaf5ee;color:var(--d)}
 button.red{background:#c93636}
 button.orange{background:#d97706}
 button:disabled{opacity:.55}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.operator{padding:15px 6px;text-align:center;border:1px solid #d9eee0;border-radius:13px;background:var(--mint);font-weight:750;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+
+/* Operator Logo Cards */
+.operator{
+min-height:105px;
+padding:12px 6px;
+text-align:center;
+border:1px solid #d9eee0;
+border-radius:15px;
+background:white;
+cursor:pointer;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:8px;
+box-shadow:0 4px 12px #073d2809;
+transition:.2s;
+}
+.operator:active{
+transform:scale(.96);
+background:var(--mint);
+}
+.operator-logo{
+width:75px;
+height:48px;
+object-fit:contain;
+}
+.operator-name{
+font-size:13px;
+font-weight:750;
+color:#173629;
+}
+
 .offer,.entry{padding:12px 2px;border-bottom:1px solid #edf2ee;font-size:14px;line-height:1.8}
 .offer:last-child,.entry:last-child{border:0}
 .offer strong{color:var(--g)}
@@ -110,15 +142,49 @@ nav button{flex:1;background:transparent;color:#365747;font-size:11px;padding:7p
 <div class="card">
 <h2>📱 মোবাইল নম্বর</h2>
 <input id="mobile" type="tel" maxlength="11" placeholder="01XXXXXXXXX">
+
 <h2 style="margin-top:13px">📡 অপারেটর নির্বাচন</h2>
+
 <div class="grid">
-<div class="operator" onclick="pickOperator('GP')">🟢 GP</div>
-<div class="operator" onclick="pickOperator('Banglalink')">🟠 Banglalink</div>
-<div class="operator" onclick="pickOperator('Robi')">🔴 Robi</div>
-<div class="operator" onclick="pickOperator('Airtel')">🔴 Airtel</div>
-<div class="operator" onclick="pickOperator('Teletalk')">🔵 Teletalk</div>
+
+<div class="operator" onclick="pickOperator('GP')">
+<img class="operator-logo"
+src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Grameenphone_Logo.svg/200px-Grameenphone_Logo.svg.png"
+alt="GP">
+<span class="operator-name">গ্রামীণফোন</span>
+</div>
+
+<div class="operator" onclick="pickOperator('Banglalink')">
+<img class="operator-logo"
+src="https://upload.wikimedia.org/wikipedia/en/thumb/4/4b/Banglalink_logo.svg/200px-Banglalink_logo.svg.png"
+alt="Banglalink">
+<span class="operator-name">বাংলালিংক</span>
+</div>
+
+<div class="operator" onclick="pickOperator('Robi')">
+<img class="operator-logo"
+src="https://upload.wikimedia.org/wikipedia/en/thumb/8/8a/Robi_Axiata_Logo.svg/200px-Robi_Axiata_Logo.svg.png"
+alt="Robi">
+<span class="operator-name">রবি</span>
+</div>
+
+<div class="operator" onclick="pickOperator('Airtel')">
+<img class="operator-logo"
+src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Airtel_logo.svg/200px-Airtel_logo.svg.png"
+alt="Airtel">
+<span class="operator-name">এয়ারটেল</span>
+</div>
+
+<div class="operator" onclick="pickOperator('Teletalk')">
+<img class="operator-logo"
+src="https://upload.wikimedia.org/wikipedia/en/thumb/9/9e/Teletalk_Bangladesh_Logo.svg/200px-Teletalk_Bangladesh_Logo.svg.png"
+alt="Teletalk">
+<span class="operator-name">টেলিটক</span>
+</div>
+
 </div>
 </div>
+
 <div class="card"><h2>🔥 জনপ্রিয় অফার</h2><div id="homeOffers">অফার লোড হচ্ছে...</div></div>
 <div class="card"><h2>📢 নোটিশ</h2><div id="notice">FN Telecom-এ আপনাকে স্বাগতম।</div></div>
 </section>
@@ -136,15 +202,25 @@ nav button{flex:1;background:transparent;color:#365747;font-size:11px;padding:7p
 
 <section id="orders" class="page">
 <div class="card"><h2>📋 আমার অর্ডার ও পেমেন্টের অবস্থা</h2><div id="orderStatus">অর্ডার লোড হচ্ছে...</div></div>
+
 <div id="paymentPanel" class="card hidden">
-<h2>💳 পেমেন্ট মাধ্যম নির্বাচন করুন</h2><div id="selectedOfferInfo"></div>
+<h2>💳 পেমেন্ট মাধ্যম নির্বাচন করুন</h2>
+<div id="selectedOfferInfo"></div>
+
 <div class="payment-grid">
 <div class="pay-option" onclick="selectPayment('bKash')"><div class="pay-logo bkash">bKash</div>বিকাশ</div>
 <div class="pay-option" onclick="selectPayment('Nagad')"><div class="pay-logo nagad">Nagad</div>নগদ</div>
 <div class="pay-option" onclick="selectPayment('Rocket')"><div class="pay-logo rocket">Rocket</div>রকেট</div>
 </div>
+
 <div id="paymentDetails" class="hidden">
-<div class="receiver"><div>Send Money করুন এই নম্বরে:</div><strong id="receiverNumber"></strong><button class="copy-btn secondary" onclick="copyReceiver()">নম্বর কপি</button><br>পেমেন্টের পরিমাণ: <strong id="paymentAmount"></strong></div>
+<div class="receiver">
+<div>Send Money করুন এই নম্বরে:</div>
+<strong id="receiverNumber"></strong>
+<button class="copy-btn secondary" onclick="copyReceiver()">নম্বর কপি</button>
+<br>পেমেন্টের পরিমাণ: <strong id="paymentAmount"></strong>
+</div>
+
 <div class="payment-note">⚠️ অনুগ্রহ করে নির্বাচিত মাধ্যমে উপরের নম্বরে ঠিক পরিমাণ টাকা Send Money করুন। তারপর নিচের তথ্য পূরণ করুন।</div>
 <input id="senderLast4" type="text" inputmode="numeric" maxlength="4" placeholder="টাকা পাঠানো নম্বরের শেষ ৪ সংখ্যা">
 <button id="submitPayment" onclick="submitPayment()" style="width:100%">পেমেন্ট তথ্য জমা দিন</button>
@@ -158,26 +234,53 @@ nav button{flex:1;background:transparent;color:#365747;font-size:11px;padding:7p
 <input id="customerName" placeholder="আপনার নাম">
 <input id="customerPhone" type="tel" maxlength="11" placeholder="আপনার মোবাইল নম্বর">
 <textarea id="customerMessage" maxlength="2000" placeholder="আপনার মেসেজ লিখুন..."></textarea>
-<button onclick="sendCustomerMessage()">মেসেজ পাঠান</button><div id="sendStatus" class="hint"></div>
+<button onclick="sendCustomerMessage()">মেসেজ পাঠান</button>
+<div id="sendStatus" class="hint"></div>
 </div>
+
 <div class="card"><h2>💬 অ্যাডমিনের উত্তর</h2><div id="myReplies">আপনার পাঠানো মেসেজের উত্তর এখানে দেখা যাবে।</div></div>
 </section>
 
 <section id="admin" class="page">
 <div class="card">
 <h2>🔐 অ্যাডমিন প্যানেল</h2>
-<div id="adminGate"><p class="hint">অ্যাডমিন PIN দিন।</p><input id="adminPin" type="password" placeholder="Admin PIN"><button onclick="unlockAdmin()">প্রবেশ করুন</button><p id="pinError" class="hint"></p></div>
+
+<div id="adminGate">
+<p class="hint">অ্যাডমিন PIN দিন।</p>
+<input id="adminPin" type="password" placeholder="Admin PIN">
+<button onclick="unlockAdmin()">প্রবেশ করুন</button>
+<p id="pinError" class="hint"></p>
+</div>
+
 <div id="adminArea" class="hidden">
-<h2>📩 কাস্টমার মেসেজ</h2><div id="adminMessages">লোড হচ্ছে...</div><hr>
-<h2>💳 পেমেন্টসহ কাস্টমার অর্ডার</h2><div id="adminOrders">লোড হচ্ছে...</div><hr>
+<h2>📩 কাস্টমার মেসেজ</h2>
+<div id="adminMessages">লোড হচ্ছে...</div>
+<hr>
+
+<h2>💳 পেমেন্টসহ কাস্টমার অর্ডার</h2>
+<div id="adminOrders">লোড হচ্ছে...</div>
+<hr>
+
 <h2>➕ নতুন অফার যোগ করুন</h2>
-<select id="newOperator"><option>GP</option><option>Banglalink</option><option>Robi</option><option>Airtel</option><option>Teletalk</option></select>
+<select id="newOperator">
+<option>GP</option>
+<option>Banglalink</option>
+<option>Robi</option>
+<option>Airtel</option>
+<option>Teletalk</option>
+</select>
+
 <input id="newOfferName" placeholder="অফারের নাম">
 <input id="newOfferPrice" type="number" min="1" placeholder="মূল্য (টাকা)">
 <input id="newOfferValidity" placeholder="মেয়াদ">
 <button onclick="addOffer()">অফার যোগ করুন</button>
-<h2 style="margin-top:18px">📦 অফার পরিচালনা</h2><div id="adminOfferList"></div>
-<h2 style="margin-top:18px">📢 নোটিশ পরিবর্তন</h2><input id="newNotice" placeholder="নতুন নোটিশ"><button onclick="saveNotice()">নোটিশ প্রকাশ</button>
+
+<h2 style="margin-top:18px">📦 অফার পরিচালনা</h2>
+<div id="adminOfferList"></div>
+
+<h2 style="margin-top:18px">📢 নোটিশ পরিবর্তন</h2>
+<input id="newNotice" placeholder="নতুন নোটিশ">
+<button onclick="saveNotice()">নোটিশ প্রকাশ</button>
 </div>
 </div>
 </section>
@@ -318,7 +421,6 @@ if(isGoogleUser){
 
 uid=user.uid;
 
-/* Admin Gmail verification */
 isAdmin=
 user.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase()
 &&user.emailVerified===true;
@@ -389,7 +491,6 @@ $("orderStatus").innerHTML=myOrders.map(x=>`
 
 });
 
-/* Customer only reads their own messages */
 watch(query(
 collection(db,"messages"),
 where("sessionId","==",uid)
