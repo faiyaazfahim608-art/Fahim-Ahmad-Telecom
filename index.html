@@ -130,6 +130,34 @@ font-weight:750;
 color:#173629
 }
 
+/* RUNNING NOTICE */
+
+.notice-box{
+width:100%;
+overflow:hidden;
+white-space:nowrap;
+background:#eaf7ef;
+border:1px solid #cce9d7;
+border-radius:10px;
+padding:11px 0;
+margin-bottom:12px;
+}
+
+.notice-text{
+display:inline-block;
+white-space:nowrap;
+padding-left:100%;
+animation:noticeMove 18s linear infinite;
+font-size:14px;
+font-weight:700;
+color:#087b4e;
+}
+
+@keyframes noticeMove{
+from{transform:translateX(0)}
+to{transform:translateX(-100%)}
+}
+
 /* NEW OFFER CARD DESIGN */
 
 .offer-list{
@@ -518,6 +546,12 @@ to{opacity:1;transform:scale(1.15) rotate(25deg)}
 
 <section id="home" class="page active">
 
+<!-- RUNNING NOTICE: মোবাইল নম্বরের ঠিক ওপরে -->
+
+<div class="notice-box">
+<div id="notice" class="notice-text">FN Telecom-এ আপনাকে স্বাগতম।</div>
+</div>
+
 <div class="card">
 <h2>📱 মোবাইল নম্বর</h2>
 <input id="mobile" type="tel" maxlength="11" placeholder="01XXXXXXXXX">
@@ -552,11 +586,6 @@ to{opacity:1;transform:scale(1.15) rotate(25deg)}
 <div class="card">
 <h2>🔥 জনপ্রিয় অফার</h2>
 <div id="homeOffers">অফার লোড হচ্ছে...</div>
-</div>
-
-<div class="card">
-<h2>📢 নোটিশ</h2>
-<div id="notice">FN Telecom-এ আপনাকে স্বাগতম।</div>
 </div>
 
 </section>
