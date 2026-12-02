@@ -130,8 +130,6 @@ font-weight:750;
 color:#173629
 }
 
-/* RUNNING NOTICE */
-
 .notice-box{
 width:100%;
 overflow:hidden;
@@ -158,8 +156,6 @@ from{transform:translateX(0)}
 to{transform:translateX(-100%)}
 }
 
-/* OFFER CARD DESIGN */
-
 .offer-list{
 display:flex;
 flex-direction:column;
@@ -170,7 +166,7 @@ margin-top:13px
 .offer{
 position:relative;
 overflow:hidden;
-min-height:150px;
+min-height:165px;
 padding:15px;
 border-radius:19px;
 color:white;
@@ -197,7 +193,7 @@ pointer-events:none
 position:relative;
 z-index:1;
 padding-right:76px;
-padding-bottom:32px
+padding-bottom:43px
 }
 
 .offer strong{
@@ -214,12 +210,27 @@ font-size:14px;
 opacity:.95
 }
 
-.offer-price{
+.offer-price-area{
 position:absolute;
 left:14px;
 bottom:13px;
 z-index:2;
-font-size:21px;
+display:flex;
+align-items:baseline;
+gap:9px;
+flex-wrap:wrap;
+}
+
+.offer-old-price{
+font-size:14px;
+font-weight:700;
+color:#ffe2e2;
+text-decoration:line-through;
+text-decoration-thickness:2px;
+}
+
+.offer-price{
+font-size:23px;
 font-weight:900;
 color:white
 }
@@ -261,7 +272,7 @@ object-fit:contain
 .offer-buy{
 position:absolute;
 left:14px;
-bottom:48px;
+bottom:53px;
 z-index:3;
 padding:7px 15px;
 font-size:13px;
@@ -270,8 +281,6 @@ background:white;
 color:#063d2b;
 font-weight:800
 }
-
-/* Operator-wise colors */
 
 .offer.gp{
 background:linear-gradient(115deg,#087acb,#49a9ff 65%,#4d91c7)
@@ -289,13 +298,13 @@ background:linear-gradient(115deg,#bd0029,#ed315d 65%,#9b3450)
 background:linear-gradient(115deg,#5722a7,#9b55e9 65%,#673b9d)
 }
 
-.offer.entry{
+.entry{
 background:white;
 color:var(--ink);
-box-shadow:none;
-border-radius:0;
+padding:13px 0;
 border-bottom:1px solid #edf2ee;
-min-height:auto
+line-height:1.9;
+overflow-wrap:anywhere
 }
 
 .tag{
@@ -425,8 +434,6 @@ box-shadow:0 2px 6px #0001
 }
 
 .google-btn:active{background:#f5f5f5}
-
-/* Welcome Splash */
 
 #welcomeSplash{
 position:fixed;
@@ -710,7 +717,13 @@ to{opacity:1;transform:scale(1.15) rotate(25deg)}
 </select>
 
 <input id="newOfferName" placeholder="অফারের নাম">
-<input id="newOfferPrice" type="number" min="1" placeholder="মূল্য (টাকা)">
+
+<label class="hint">মূল প্রাইস (টাকা)</label>
+<input id="newOfferOriginalPrice" type="number" min="1" placeholder="যেমন: 500">
+
+<label class="hint">অফার প্রাইস (টাকা)</label>
+<input id="newOfferPrice" type="number" min="1" placeholder="যেমন: 399">
+
 <input id="newOfferValidity" placeholder="মেয়াদ">
 
 <button onclick="addOffer()">অফার যোগ করুন</button>
@@ -823,6 +836,10 @@ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({
 }[c]));
 
 const money=v=>Number(v||0).toFixed(2);
+
+function originalPrice(o){
+return Number(o.originalPrice??o.price??0);
+}
 
 function watch(ref,cb){
 const unsub=onSnapshot(ref,cb,e=>{
@@ -990,7 +1007,8 @@ ${esc(statusLabel(x.status))}
 
 <br>মোবাইল নম্বর: ${esc(x.phone)}
 <br>অপারেটর: ${esc(x.operator)}
-<br>মূল্য: ৳${money(x.price)}
+<br>মূল প্রাইস: ৳${money(x.originalPrice??x.price)}
+<br>অফার প্রাইস: <b>৳${money(x.price)}</b>
 <br>পেমেন্ট মাধ্যম: ${esc(x.paymentMethod||"-")}
 <br>পেমেন্ট নম্বরের শেষ ৪ সংখ্যা: ${esc(x.senderLast4||"-")}
 <br>পেমেন্ট যাচাই: ${esc(x.paymentStatus||"যাচাই অপেক্ষমাণ")}
@@ -1086,8 +1104,9 @@ const operator=o.operator;
 if(!allowedOperators.includes(operator))return "";
 
 const logo=operatorLogos[operator]||"";
-
 const type=getOfferType(o.name);
+const oldPrice=originalPrice(o);
+const salePrice=Number(o.price||0);
 
 return `
 
@@ -1105,8 +1124,16 @@ ${esc(operator)} · ${esc(o.validity)}
 
 </div>
 
-<div class="offer-price">
-৳${money(o.price)}
+<div class="offer-price-area">
+
+<span class="offer-old-price">
+৳${money(oldPrice)}
+</span>
+
+<span class="offer-price">
+৳${money(salePrice)}
+</span>
+
 </div>
 
 <div class="offer-logo-box">
@@ -1191,7 +1218,8 @@ $("selectedOfferInfo").innerHTML=`
 <p><b>অফার:</b> ${esc(o.name)}</p>
 <p><b>অপারেটর:</b> ${esc(o.operator)}</p>
 <p><b>মোবাইল নম্বর:</b> ${esc(phone)}</p>
-<p><b>মোট মূল্য:</b> ৳${money(o.price)}</p>
+<p><b>মূল প্রাইস:</b> ৳${money(originalPrice(o))}</p>
+<p><b>অফার প্রাইস:</b> <strong>৳${money(o.price)}</strong></p>
 
 `;
 
@@ -1269,7 +1297,12 @@ sessionId:uid,
 phone:pendingPhone,
 offer:pendingOffer.name,
 operator:pendingOffer.operator,
+
+originalPrice:originalPrice(pendingOffer),
 price:Number(pendingOffer.price),
+
+validity:pendingOffer.validity,
+
 paymentMethod:selectedPaymentMethod,
 receiverNumber:paymentNumbers[selectedPaymentMethod],
 senderLast4:last4,
@@ -1418,7 +1451,9 @@ return `
 <br>অর্ডার আইডি: ${esc(d.id)}
 <br>কাস্টমারের নম্বর: ${esc(x.phone)}
 <br>অপারেটর: ${esc(x.operator)}
-<br>অফারের মূল্য: ৳${money(x.price)}
+
+<br>মূল প্রাইস: ৳${money(x.originalPrice??x.price)}
+<br>অফার প্রাইস: <b>৳${money(x.price)}</b>
 
 <hr>
 
@@ -1566,7 +1601,10 @@ window.addOffer=async()=>{
 if(!isAdmin||!adminUnlocked)return;
 
 const name=$("newOfferName").value.trim();
+
+const original=Number($("newOfferOriginalPrice").value);
 const price=Number($("newOfferPrice").value);
+
 const validity=$("newOfferValidity").value.trim();
 const operator=$("newOperator").value;
 
@@ -1575,8 +1613,20 @@ alert("সঠিক অপারেটর নির্বাচন করুন�
 return;
 }
 
-if(!name||price<=0||!validity){
-alert("সব তথ্য পূরণ করুন।");
+if(
+!name||
+!Number.isFinite(original)||
+!Number.isFinite(price)||
+original<=0||
+price<=0||
+!validity
+){
+alert("সব তথ্য সঠিকভাবে পূরণ করুন।");
+return;
+}
+
+if(price>original){
+alert("অফার প্রাইস মূল প্রাইসের চেয়ে বেশি হতে পারবে না।");
 return;
 }
 
@@ -1585,6 +1635,7 @@ try{
 await addDoc(collection(db,"offers"),{
 
 name,
+originalPrice:original,
 price,
 validity,
 operator,
@@ -1594,14 +1645,15 @@ createdAt:serverTimestamp()
 });
 
 $("newOfferName").value="";
+$("newOfferOriginalPrice").value="";
 $("newOfferPrice").value="";
 $("newOfferValidity").value="";
 
-alert("অফার যোগ হয়েছে.");
+alert("নতুন অফার সফলভাবে যোগ হয়েছে।");
 
 }catch(e){
 
-alert(e.message);
+alert("অফার যোগ করা যায়নি: "+e.message);
 
 }
 
@@ -1621,7 +1673,10 @@ $("adminOfferList").innerHTML=adminOffers.map(o=>`
 
 <div class="entry">
 
-<b>${esc(o.name)}</b> · ${esc(o.operator)} · ৳${money(o.price)}
+<b>${esc(o.name)}</b> · ${esc(o.operator)}
+
+<br>মূল প্রাইস: ৳${money(o.originalPrice??o.price)}
+<br>অফার প্রাইস: <b>৳${money(o.price)}</b>
 
 <br>মেয়াদ: ${esc(o.validity)}
 
@@ -1661,7 +1716,16 @@ if(!o)return;
 const name=prompt("অফারের নতুন নাম লিখুন:",o.name);
 if(name===null)return;
 
-const price=prompt("অফারের নতুন মূল্য লিখুন:",o.price);
+const oldPrice=prompt(
+"অফারের নতুন মূল প্রাইস লিখুন:",
+o.originalPrice??o.price
+);
+if(oldPrice===null)return;
+
+const price=prompt(
+"অফারের নতুন অফার প্রাইস লিখুন:",
+o.price
+);
 if(price===null)return;
 
 const validity=prompt("অফারের নতুন মেয়াদ লিখুন:",o.validity);
@@ -1674,17 +1738,21 @@ o.operator
 
 if(operator===null)return;
 
-const allowed=allowedOperators;
+const original=Number(oldPrice);
+const sale=Number(price);
 
 if(
 !name.trim()||
-!Number.isFinite(Number(price))||
-Number(price)<=0||
+!Number.isFinite(original)||
+!Number.isFinite(sale)||
+original<=0||
+sale<=0||
+sale>original||
 !validity.trim()||
-!allowed.includes(operator.trim())
+!allowedOperators.includes(operator.trim())
 ){
 
-alert("সঠিক তথ্য দিন।");
+alert("সঠিক তথ্য দিন। অফার প্রাইস মূল প্রাইসের বেশি হতে পারবে না।");
 return;
 
 }
@@ -1694,7 +1762,8 @@ try{
 await updateDoc(doc(db,"offers",id),{
 
 name:name.trim(),
-price:Number(price),
+originalPrice:original,
+price:sale,
 validity:validity.trim(),
 operator:operator.trim(),
 updatedAt:serverTimestamp()
