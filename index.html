@@ -158,7 +158,7 @@ from{transform:translateX(0)}
 to{transform:translateX(-100%)}
 }
 
-/* NEW OFFER CARD DESIGN */
+/* OFFER CARD DESIGN */
 
 .offer-list{
 display:flex;
@@ -339,12 +339,6 @@ padding:7px 2px
 .hint{font-size:12px;color:var(--muted)}
 .hidden{display:none!important}
 
-.balance-display{background:linear-gradient(120deg,#063d2b,#087b4e);color:#fff;border-radius:15px;padding:17px;margin-bottom:10px;box-shadow:0 5px 15px #063d2b22}
-.balance-display .balance-label{font-size:14px;font-weight:700;opacity:.95}
-.balance-display strong{font-size:27px;display:block;margin-top:5px;letter-spacing:.3px}
-.add-balance-bar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#c9edff;color:#174d69;border:1px solid #a9dff5;border-radius:13px;padding:11px 12px;margin:0 0 13px;font-weight:750}
-.add-balance-bar button{background:#078ab8;color:white;padding:10px 14px;white-space:nowrap;font-size:13px}
-.balance-form{border:1px solid #dceee2;background:#f8fcf9;border-radius:13px;padding:13px;margin-top:12px}
 .payment-grid{
 display:grid;
 grid-template-columns:repeat(3,1fr);
@@ -552,39 +546,8 @@ to{opacity:1;transform:scale(1.15) rotate(25deg)}
 
 <section id="home" class="page active">
 
-<!-- RUNNING NOTICE: মোবাইল নম্বরের ঠিক ওপরে -->
-
 <div class="notice-box">
 <div id="notice" class="notice-text">FN Telecom-এ আপনাকে স্বাগতম।</div>
-</div>
-
-<div class="card">
-<div class="balance-display">
-  <div class="balance-label">💰 আপনার বর্তমান ব্যালেন্স</div>
-  <strong>৳ <span id="balanceAmount">0.00</span></strong>
-</div>
-<div class="add-balance-bar">
-  <span>💰 Add Balance</span>
-  <button type="button" onclick="toggleBalanceForm()">＋ ব্যালেন্স যোগ করুন</button>
-</div>
-<div id="balanceForm" class="balance-form hidden">
-  <h2>➕ ব্যালেন্স যোগের আবেদন</h2>
-  <p class="hint">bKash / Nagad / Rocket-এ টাকা পাঠিয়ে নিচের তথ্য দিন। যাচাই শেষে অ্যাডমিন ব্যালেন্স যোগ করবেন।</p>
-  <label>কত টাকা যোগ করতে চান?</label>
-  <input id="requestAmount" type="number" min="1" max="50000" step="1" placeholder="যেমন ২০০">
-  <label>পেমেন্ট মাধ্যম</label>
-  <select id="balancePaymentMethod" onchange="showBalanceReceiver()">
-    <option value="bKash">bKash</option><option value="Nagad">Nagad</option><option value="Rocket">Rocket</option>
-  </select>
-  <div class="receiver">Send Money নম্বর: <strong id="balanceReceiver">01327335497</strong> <button type="button" class="copy-btn secondary" onclick="copyBalanceReceiver()">নম্বর কপি</button></div>
-  <label>যে নম্বর থেকে টাকা পাঠিয়েছেন</label>
-  <input id="payerPhone" type="tel" maxlength="11" placeholder="01XXXXXXXXX">
-  <label>Transaction ID</label>
-  <input id="trxId" maxlength="80" placeholder="TrxID লিখুন">
-  <button type="button" onclick="submitBalanceRequest()" style="width:100%">ব্যালেন্স আবেদন পাঠান</button>
-  <h2 style="margin-top:16px">আমার ব্যালেন্স আবেদনের অবস্থা</h2>
-  <div id="myBalanceRequests">লোড হচ্ছে...</div>
-</div>
 </div>
 
 <div class="card">
@@ -727,10 +690,6 @@ to{opacity:1;transform:scale(1.15) rotate(25deg)}
 
 <div id="adminArea" class="hidden">
 
-<h2>💰 ব্যালেন্স যোগের আবেদন</h2>
-<div id="adminBalanceRequests">লোড হচ্ছে...</div>
-<hr>
-
 <h2>📩 কাস্টমার মেসেজ</h2>
 <div id="adminMessages">লোড হচ্ছে...</div>
 
@@ -797,7 +756,6 @@ getFirestore,
 collection,
 addDoc,
 getDoc,
-runTransaction,
 query,
 orderBy,
 onSnapshot,
@@ -906,16 +864,18 @@ const user=result.user;
 
 const userRef=doc(db,"users",user.uid);
 const userSnap=await getDoc(userRef);
+
 const profileData={
 name:user.displayName||"",
 email:user.email||"",
 photoURL:user.photoURL||"",
 lastLogin:serverTimestamp()
 };
+
 if(userSnap.exists()){
-  await setDoc(userRef,profileData,{merge:true});
+await setDoc(userRef,profileData,{merge:true});
 }else{
-  await setDoc(userRef,{...profileData,balance:0});
+await setDoc(userRef,profileData);
 }
 
 message.innerText="লগইন সফল হয়েছে।";
@@ -990,17 +950,6 @@ $("adminArea").classList.add("hidden");
 /* APP START */
 
 function startApp(){
-
-watch(doc(db,"users",uid),s=>{
-  const amount=s.exists()?s.data().balance:0;
-  $("balanceAmount").innerText=money(amount);
-});
-
-watch(query(collection(db,"balanceRequests"),where("sessionId","==",uid)),s=>{
-  const rows=s.docs.map(d=>({id:d.id,...d.data()}));
-  rows.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
-  $("myBalanceRequests").innerHTML=rows.map(x=>`<div class="entry">৳${money(x.amount)} · ${esc(x.method)}<br>TrxID: ${esc(x.trxId)}<br>অবস্থা: <span class="tag ${x.status==='Successful'?'success':x.status==='Rejected'?'cancel':''}">${esc(x.status||'Pending')}</span></div>`).join("")||"এখনো কোনো আবেদন নেই।";
-});
 
 watch(collection(db,"offers"),s=>{
 
@@ -1082,82 +1031,6 @@ ${x.reply
 
 }
 
-/* BALANCE ADD REQUESTS */
-const balancePaymentNumbers={bKash:"01327335497",Nagad:"01640592773",Rocket:"01327335497"};
-window.toggleBalanceForm=()=>$("balanceForm").classList.toggle("hidden");
-window.showBalanceReceiver=()=>{
-  const method=$("balancePaymentMethod").value;
-  $("balanceReceiver").innerText=balancePaymentNumbers[method];
-};
-window.copyBalanceReceiver=async()=>{
-  const number=balancePaymentNumbers[$("balancePaymentMethod").value];
-  try{await navigator.clipboard.writeText(number);alert("পেমেন্ট নম্বর কপি হয়েছে।");}
-  catch(e){alert("নম্বরটি কপি করুন: "+number);}
-};
-window.submitBalanceRequest=async()=>{
-  if(!uid)return alert("আগে Google দিয়ে লগইন করুন।");
-  const amount=Number($("requestAmount").value);
-  const method=$("balancePaymentMethod").value;
-  const payerPhone=$("payerPhone").value.trim();
-  const trxId=$("trxId").value.trim();
-  if(!Number.isInteger(amount)||amount<1||amount>50000)return alert("১ থেকে ৫০,০০০ টাকার মধ্যে পূর্ণ সংখ্যা লিখুন।");
-  if(!/^01[3-9]\d{8}$/.test(payerPhone))return alert("সঠিক ১১ ডিজিটের পেমেন্ট নম্বর দিন।");
-  if(trxId.length<6)return alert("সঠিক Transaction ID লিখুন।");
-  try{
-    await addDoc(collection(db,"balanceRequests"),{
-      sessionId:uid,
-      userId:uid,
-      userEmail:auth.currentUser?.email||"",
-      amount,
-      method,
-      payerPhone,
-      trxId,
-      status:"Pending",
-      approvedAmount:0,
-      createdAt:serverTimestamp()
-    });
-    $("requestAmount").value="";$("payerPhone").value="";$("trxId").value="";
-    alert("আপনার আবেদন জমা হয়েছে। অ্যাডমিন যাচাই করার পর ব্যালেন্স যোগ হবে।");
-  }catch(e){console.error(e);alert("আবেদন জমা হয়নি: "+e.message);}
-};
-
-function loadAdminBalanceRequests(){
-  watch(query(collection(db,"balanceRequests"),where("status","==","Pending"),orderBy("createdAt","asc")),s=>{
-    $("adminBalanceRequests").innerHTML=s.docs.map(d=>{
-      const x=d.data();
-      return `<div class="entry"><b>৳${money(x.amount)}</b> · ${esc(x.method)}<br>গ্রাহক: ${esc(x.userEmail||x.sessionId)}<br>পেমেন্ট নম্বর: ${esc(x.payerPhone)}<br>TrxID: <b>${esc(x.trxId)}</b><br><button onclick="reviewBalanceRequest('${d.id}','approve')">✅ অনুমোদন ও ব্যালেন্স যোগ</button> <button class="red" onclick="reviewBalanceRequest('${d.id}','reject')">❌ বাতিল</button></div>`;
-    }).join("")||"কোনো অপেক্ষমাণ আবেদন নেই।";
-  });
-}
-window.reviewBalanceRequest=async(id,action)=>{
-  if(!isAdmin||!adminUnlocked)return alert("অ্যাডমিন অনুমতি নেই।");
-  const promptText=action==="approve"?"পেমেন্ট যাচাই করেছেন এবং ব্যালেন্স যোগ করবেন?":"এই আবেদন বাতিল করবেন?";
-  if(!confirm(promptText))return;
-  try{
-    await runTransaction(db,async transaction=>{
-      const requestRef=doc(db,"balanceRequests",id);
-      const requestSnap=await transaction.get(requestRef);
-      if(!requestSnap.exists())throw new Error("আবেদনটি পাওয়া যায়নি।");
-      const requestData=requestSnap.data();
-      if(requestData.status!=="Pending")throw new Error("এই আবেদনটি আগেই প্রসেস করা হয়েছে।");
-      if(action==="reject"){
-        transaction.update(requestRef,{status:"Rejected",reviewedAt:serverTimestamp(),reviewedBy:auth.currentUser?.email||""});
-        return;
-      }
-      const amount=Number(requestData.amount);
-      const targetUid=requestData.sessionId;
-      if(!Number.isFinite(amount)||amount<=0||!targetUid)throw new Error("আবেদনের তথ্য সঠিক নয়।");
-      const userRef=doc(db,"users",targetUid);
-      const userSnap=await transaction.get(userRef);
-      if(!userSnap.exists())throw new Error("কাস্টমারের অ্যাকাউন্ট পাওয়া যায়নি।");
-      const previous=Number(userSnap.data().balance||0);
-      transaction.update(userRef,{balance:previous+amount});
-      transaction.update(requestRef,{status:"Successful",approvedAmount:amount,previousBalance:previous,newBalance:previous+amount,reviewedAt:serverTimestamp(),reviewedBy:auth.currentUser?.email||""});
-    });
-    alert(action==="approve"?"আবেদন অনুমোদিত হয়েছে এবং ব্যালেন্স যোগ হয়েছে।":"আবেদন বাতিল করা হয়েছে।");
-  }catch(e){console.error(e);alert("কাজটি সম্পন্ন হয়নি: "+e.message);}
-};
-
 /* PAGE NAVIGATION */
 
 window.showPage=id=>{
@@ -1204,7 +1077,7 @@ if(hasMinute)return "Minute";
 return "Offer";
 }
 
-/* NEW OFFER CARD */
+/* OFFER CARD */
 
 function offerCard(o){
 
@@ -1265,7 +1138,7 @@ allowedOperators.includes(o.operator)&&
 $("offerList").innerHTML=
 `<div class="offer-list">${
 filtered.map(offerCard).join("")
-}</div>`||"";
+}</div>`;
 
 if(!filtered.length){
 $("offerList").innerHTML="কোনো অফার নেই।";
@@ -1490,7 +1363,6 @@ $("adminGate").classList.add("hidden");
 $("adminArea").classList.remove("hidden");
 
 loadAdmin();
-loadAdminBalanceRequests();
 renderAdminOffers();
 
 };
