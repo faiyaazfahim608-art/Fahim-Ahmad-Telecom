@@ -10,595 +10,202 @@
 
 <style>
 :root{
---g:#087b4e;
---d:#063d2b;
---mint:#eaf7ef;
---ink:#173629;
---muted:#718078;
---line:#e3eee7;
+--g:#087b4e;--d:#063d2b;--mint:#eaf7ef;
+--ink:#173629;--muted:#718078;--line:#e3eee7;
 }
-
 *{box-sizing:border-box}
-
 body{
-margin:0;
-font-family:system-ui,Arial,sans-serif;
-background:#E4F1E9;
-color:var(--ink);
-padding-bottom:85px
+margin:0;font-family:system-ui,Arial,sans-serif;
+background:#E4F1E9;color:var(--ink);padding-bottom:85px
 }
-
 header{
 background:linear-gradient(120deg,#053b29,#087b4e);
-color:white;
-padding:23px 16px;
-text-align:center;
+color:white;padding:23px 16px;text-align:center;
 border-radius:0 0 23px 23px
 }
-
 header h1{margin:0;font-size:25px}
 header p{margin:4px 0 0;color:#d6f3e2;font-size:13px}
-
-#installBtn{
-display:none;
-background:white;
-color:#087b4e;
-margin-top:14px;
-font-weight:700
-}
-
+#installBtn{display:none;background:white;color:#087b4e;margin-top:14px;font-weight:700}
 main{max-width:680px;margin:auto;padding:15px}
-
 .card{
-background:white;
-padding:17px;
-border:1px solid var(--line);
-border-radius:17px;
-margin-bottom:14px;
-box-shadow:0 8px 24px #073d2810
+background:white;padding:17px;border:1px solid var(--line);
+border-radius:17px;margin-bottom:14px;box-shadow:0 8px 24px #073d2810
 }
-
 h2{font-size:17px;color:var(--d);margin:0 0 13px}
-
 input,select,textarea{
-width:100%;
-padding:12px 13px;
-margin:6px 0;
-border:1px solid #dce8df;
-border-radius:11px;
-font:inherit;
-background:white;
-color:var(--ink)
+width:100%;padding:12px 13px;margin:6px 0;
+border:1px solid #dce8df;border-radius:11px;
+font:inherit;background:white;color:var(--ink)
 }
-
 textarea{min-height:95px;resize:vertical}
-
 button{
-border:0;
-padding:11px 15px;
-border-radius:11px;
-background:var(--g);
-color:white;
-font-weight:700;
-font:inherit;
-cursor:pointer
+border:0;padding:11px 15px;border-radius:11px;
+background:var(--g);color:white;font-weight:700;
+font:inherit;cursor:pointer
 }
-
 button.secondary{background:#eaf5ee;color:var(--d)}
 button.red{background:#c93636}
 button.orange{background:#d97706}
 button:disabled{opacity:.55}
-
-.grid{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:10px
-}
-
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .operator{
-min-height:120px;
-padding:13px 6px;
-text-align:center;
-border:1px solid #d9eee0;
-border-radius:15px;
-background:white;
-cursor:pointer;
-display:flex;
-flex-direction:column;
-align-items:center;
-justify-content:center;
-gap:9px;
-box-shadow:0 4px 12px #073d2809;
-transition:.2s
+min-height:120px;padding:13px 6px;text-align:center;
+border:1px solid #d9eee0;border-radius:15px;background:white;
+cursor:pointer;display:flex;flex-direction:column;
+align-items:center;justify-content:center;gap:9px;
+box-shadow:0 4px 12px #073d2809;transition:.2s
 }
-
-.operator:active{
-transform:scale(.96);
-background:var(--mint)
-}
-
-.operator-logo{
-width:100px;
-height:57px;
-object-fit:contain;
-display:block
-}
-
-.operator-name{
-font-size:14px;
-font-weight:750;
-color:#173629
-}
-
+.operator:active{transform:scale(.96);background:var(--mint)}
+.operator-logo{width:100px;height:57px;object-fit:contain;display:block}
+.operator-name{font-size:14px;font-weight:750;color:#173629}
 .notice-box{
-width:100%;
-overflow:hidden;
-white-space:nowrap;
-background:#eaf7ef;
-border:1px solid #cce9d7;
-border-radius:10px;
-padding:11px 0;
-margin-bottom:12px;
+width:100%;overflow:hidden;white-space:nowrap;
+background:#eaf7ef;border:1px solid #cce9d7;
+border-radius:10px;padding:11px 0;margin-bottom:12px
 }
-
 .notice-text{
-display:inline-block;
-white-space:nowrap;
-padding-left:100%;
+display:inline-block;white-space:nowrap;padding-left:100%;
 animation:noticeMove 18s linear infinite;
-font-size:14px;
-font-weight:700;
-color:#087b4e;
+font-size:14px;font-weight:700;color:#087b4e
 }
-
-@keyframes noticeMove{
-from{transform:translateX(0)}
-to{transform:translateX(-100%)}
-}
-
-/* OFFER CARDS */
-
-.offer-list{
-display:flex;
-flex-direction:column;
-gap:13px;
-margin-top:13px
-}
-
+@keyframes noticeMove{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+.offer-list{display:flex;flex-direction:column;gap:13px;margin-top:13px}
 .offer{
-position:relative;
-overflow:hidden;
-min-height:150px;
-padding:15px;
-border-radius:19px;
-color:white;
-box-shadow:0 5px 13px #062b3b35;
-border:1px solid #ffffff25;
-line-height:1.5;
-background:#167db5
+position:relative;overflow:hidden;min-height:150px;padding:15px;
+border-radius:19px;color:white;box-shadow:0 5px 13px #062b3b35;
+border:1px solid #ffffff25;line-height:1.5;background:#167db5
 }
-
 .offer::before{
-content:"";
-position:absolute;
-left:0;
-right:0;
-bottom:0;
-height:43%;
-background:rgba(0,0,0,.30);
-transform:skewY(-4deg);
-transform-origin:right;
-pointer-events:none
+content:"";position:absolute;left:0;right:0;bottom:0;height:43%;
+background:rgba(0,0,0,.30);transform:skewY(-4deg);
+transform-origin:right;pointer-events:none
 }
-
-.offer-content{
-position:relative;
-z-index:1;
-padding-right:76px;
-padding-bottom:32px
-}
-
-.offer strong{
-display:block;
-font-size:17px;
-font-weight:800;
-color:white;
-margin-bottom:3px;
-line-height:1.45
-}
-
-.offer-operator{
-font-size:14px;
-opacity:.95
-}
-
-.offer-price{
-position:absolute;
-left:14px;
-bottom:13px;
-z-index:2;
-font-size:21px;
-font-weight:900;
-color:white
-}
-
+.offer-content{position:relative;z-index:1;padding-right:76px;padding-bottom:32px}
+.offer strong{display:block;font-size:17px;font-weight:800;color:white;margin-bottom:3px;line-height:1.45}
+.offer-operator{font-size:14px;opacity:.95}
+.offer-price{position:absolute;left:14px;bottom:13px;z-index:2;font-size:21px;font-weight:900;color:white}
 .offer-type{
-position:absolute;
-right:10px;
-top:9px;
-z-index:2;
-background:#ffffff55;
-color:white;
-padding:5px 12px;
-border-radius:22px;
-font-weight:800;
-font-size:13px
+position:absolute;right:10px;top:9px;z-index:2;
+background:#ffffff55;color:white;padding:5px 12px;
+border-radius:22px;font-weight:800;font-size:13px
 }
-
 .offer-logo-box{
-position:absolute;
-right:11px;
-bottom:11px;
-width:67px;
-height:67px;
-background:white;
-border-radius:15px;
-display:flex;
-align-items:center;
-justify-content:center;
-z-index:2;
-padding:7px
+position:absolute;right:11px;bottom:11px;width:67px;height:67px;
+background:white;border-radius:15px;display:flex;
+align-items:center;justify-content:center;z-index:2;padding:7px
 }
-
-.offer-logo-box img{
-width:100%;
-height:100%;
-object-fit:contain
-}
-
+.offer-logo-box img{width:100%;height:100%;object-fit:contain}
 .offer-buy{
-position:absolute;
-left:14px;
-bottom:48px;
-z-index:3;
-padding:7px 15px;
-font-size:13px;
-border-radius:9px;
-background:white;
-color:#063d2b;
-font-weight:800
+position:absolute;left:14px;bottom:48px;z-index:3;
+padding:7px 15px;font-size:13px;border-radius:9px;
+background:white;color:#063d2b;font-weight:800
 }
-
-.offer.gp{
-background:linear-gradient(115deg,#087acb,#49a9ff 65%,#4d91c7)
-}
-
-.offer.banglalink{
-background:linear-gradient(115deg,#e85b00,#ff9b31 65%,#b66b35)
-}
-
-.offer.robi{
-background:linear-gradient(115deg,#bd0029,#ed315d 65%,#9b3450)
-}
-
-.offer.airtel{
-background:linear-gradient(115deg,#5722a7,#9b55e9 65%,#673b9d)
-}
-
+.offer.gp{background:linear-gradient(115deg,#087acb,#49a9ff 65%,#4d91c7)}
+.offer.banglalink{background:linear-gradient(115deg,#e85b00,#ff9b31 65%,#b66b35)}
+.offer.robi{background:linear-gradient(115deg,#bd0029,#ed315d 65%,#9b3450)}
+.offer.airtel{background:linear-gradient(115deg,#5722a7,#9b55e9 65%,#673b9d)}
 .tag{
-display:inline-block;
-padding:3px 9px;
-border-radius:20px;
-background:var(--mint);
-color:var(--g);
-font-size:12px;
-font-weight:700
+display:inline-block;padding:3px 9px;border-radius:20px;
+background:var(--mint);color:var(--g);font-size:12px;font-weight:700
 }
-
 .tag.processing{background:#fff3d8;color:#996000}
 .tag.success{background:#e2f7e9;color:#087b4e}
 .tag.cancel{background:#fde8e8;color:#b42323}
-
-.entry{
-padding:13px;
-border:1px solid var(--line);
-border-radius:12px;
-margin:10px 0;
-line-height:1.8;
-overflow-wrap:anywhere
+.entry,.balance-entry{
+padding:13px;border:1px solid var(--line);
+border-radius:12px;margin:10px 0;line-height:1.8;overflow-wrap:anywhere
 }
-
 nav{
-position:fixed;
-bottom:0;
-left:0;
-width:100%;
-display:flex;
-gap:3px;
-background:#ffffffed;
-padding:8px 3px calc(8px + env(safe-area-inset-bottom));
-box-shadow:0 -5px 20px #0001;
-z-index:5
+position:fixed;bottom:0;left:0;width:100%;display:flex;gap:3px;
+background:#ffffffed;padding:8px 3px calc(8px + env(safe-area-inset-bottom));
+box-shadow:0 -5px 20px #0001;z-index:5
 }
-
-nav button{
-flex:1;
-background:transparent;
-color:#365747;
-font-size:11px;
-padding:7px 2px
-}
-
+nav button{flex:1;background:transparent;color:#365747;font-size:11px;padding:7px 2px}
 .page{display:none}
 .page.active{display:block}
-
 .hint{font-size:12px;color:var(--muted)}
 .hidden{display:none!important}
-
-/* PAYMENT */
-
-.payment-grid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:10px;
-margin:15px 0
+.payment-grid,.balance-methods{
+display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0
 }
-
-.pay-option{
-border:2px solid #e5ece7;
-border-radius:14px;
-padding:15px 5px;
-text-align:center;
-background:white;
-cursor:pointer;
-color:var(--ink)
+.pay-option,.balance-method{
+border:2px solid #e5ece7;border-radius:14px;
+padding:13px 5px;text-align:center;background:white;
+cursor:pointer;color:var(--ink);font-size:13px;font-weight:700
 }
-
-.pay-option.selected{
-border-color:var(--g);
-background:var(--mint)
-}
-
+.pay-option.selected{border-color:var(--g);background:var(--mint)}
+.balance-method.selected{border-color:#078bc1;background:#e5f6ff}
 .pay-logo{
-width:53px;
-height:43px;
-margin:auto auto 8px;
-border-radius:10px;
-display:flex;
-align-items:center;
-justify-content:center;
-font-weight:900;
-font-size:16px;
-color:white
+width:53px;height:43px;margin:auto auto 8px;border-radius:10px;
+display:flex;align-items:center;justify-content:center;
+font-weight:900;font-size:16px;color:white
 }
-
 .bkash{background:#d92770}
 .nagad{background:#f07824}
 .rocket{background:#8a2b91}
-
-.receiver{
-background:#eaf7ef;
-padding:14px;
-border-radius:12px;
-margin:12px 0;
-line-height:1.9
+.receiver,.balance-info{
+background:#eaf7ef;padding:14px;border-radius:12px;margin:12px 0;line-height:1.9
 }
-
-.receiver strong{
-font-size:20px;
-color:#087b4e
-}
-
+.receiver strong{font-size:20px;color:#087b4e}
+.balance-info{background:#eaf7ff}
+.balance-info strong{font-size:20px;color:#087bba}
 .copy-btn{padding:7px 12px;font-size:12px}
-
 .payment-note{
-background:#fff7e8;
-border:1px solid #f2dfb8;
-padding:12px;
-border-radius:11px;
-font-size:13px;
-line-height:1.7;
-margin:12px 0
+background:#fff7e8;border:1px solid #f2dfb8;
+padding:12px;border-radius:11px;font-size:13px;line-height:1.7;margin:12px 0
 }
-
-/* ADD BALANCE BANNER */
-
 .add-balance-banner{
 background:linear-gradient(110deg,#b8eaff,#e2f5ff);
-border:1px solid #91d7f5;
-border-radius:12px;
-padding:9px 12px;
-margin-bottom:12px;
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:10px;
+border:1px solid #91d7f5;border-radius:12px;padding:9px 12px;
+margin-bottom:12px;display:flex;align-items:center;
+justify-content:space-between;gap:10px
 }
-
-.add-balance-banner div{
-color:#075477;
-font-size:14px;
-font-weight:800
-}
-
-.add-balance-banner button{
-background:#078bc1;
-color:white;
-padding:8px 14px;
-font-size:13px;
-border-radius:9px
-}
-
-/* ADD BALANCE */
-
-.balance-methods{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:10px;
-margin:15px 0
-}
-
-.balance-method{
-border:2px solid #e5ece7;
-border-radius:14px;
-padding:13px 4px;
-text-align:center;
-background:white;
-cursor:pointer;
-font-size:13px;
-font-weight:700
-}
-
-.balance-method.selected{
-border-color:#078bc1;
-background:#e5f6ff
-}
-
-.balance-info{
-background:#eaf7ff;
-padding:14px;
-border-radius:12px;
-margin:12px 0;
-line-height:1.9
-}
-
-.balance-info strong{
-color:#087bba;
-font-size:20px
-}
-
-.balance-entry{
-padding:13px;
-border:1px solid var(--line);
-border-radius:12px;
-margin-bottom:10px;
-line-height:1.8;
-overflow-wrap:anywhere
-}
-
+.add-balance-banner div{color:#075477;font-size:14px;font-weight:800}
+.add-balance-banner button{background:#078bc1;color:white;padding:8px 14px;font-size:13px}
 .balance-total{
 background:linear-gradient(110deg,#e0f5ff,#bceaff);
-padding:15px;
-border-radius:13px;
-text-align:center;
-margin-bottom:13px
+padding:15px;border-radius:13px;text-align:center;margin-bottom:13px
 }
-
-.balance-total strong{
-font-size:25px;
-color:#087bba
-}
-
-/* AUTH */
-
-#authScreen{
-max-width:500px;
-margin:25px auto;
-padding:15px
-}
-
+.balance-total strong{font-size:25px;color:#087bba}
+#authScreen{max-width:500px;margin:25px auto;padding:15px}
 #authScreen .card{padding:22px}
 #authScreen h2{font-size:20px}
 #authMessage{line-height:1.7}
-
 .google-btn{
-width:100%;
-margin-top:15px;
-padding:14px;
-background:white;
-color:#333;
-border:1px solid #ddd;
-font-weight:700;
-box-shadow:0 2px 6px #0001
+width:100%;margin-top:15px;padding:14px;background:white;
+color:#333;border:1px solid #ddd;font-weight:700;box-shadow:0 2px 6px #0001
 }
-
-.google-btn:active{background:#f5f5f5}
-
-/* WELCOME SPLASH */
-
 #welcomeSplash{
-position:fixed;
-inset:0;
-z-index:99999;
+position:fixed;inset:0;z-index:99999;
 background:radial-gradient(circle at center,#147d55 0%,#075238 48%,#032d20 100%);
-display:flex;
-align-items:center;
-justify-content:center;
-text-align:center;
-color:#fff;
-overflow:hidden;
-opacity:1;
-visibility:visible;
+display:flex;align-items:center;justify-content:center;text-align:center;
+color:#fff;overflow:hidden;opacity:1;visibility:visible;
 transition:opacity .8s ease,visibility .8s ease
 }
-
 #welcomeSplash::before{
-content:"";
-position:absolute;
-inset:18px;
-border:2px solid rgba(231,197,111,.65);
-border-radius:22px;
-pointer-events:none
+content:"";position:absolute;inset:18px;border:2px solid rgba(231,197,111,.65);
+border-radius:22px;pointer-events:none
 }
-
 #welcomeSplash::after{
-content:"✦";
-position:absolute;
-top:12%;
-color:#f4d68b;
-font-size:42px;
-text-shadow:0 0 20px #f4d68b;
+content:"✦";position:absolute;top:12%;color:#f4d68b;
+font-size:42px;text-shadow:0 0 20px #f4d68b;
 animation:starGlow 1.8s ease-in-out infinite alternate
 }
-
-#welcomeSplash.hide{
-opacity:0;
-visibility:hidden
-}
-
-.welcomeContent{
-position:relative;
-z-index:2;
-padding:25px 15px;
-width:100%;
-animation:welcomeIn 1.1s ease
-}
-
+#welcomeSplash.hide{opacity:0;visibility:hidden}
+.welcomeContent{position:relative;z-index:2;padding:25px 15px;width:100%;animation:welcomeIn 1.1s ease}
 .welcomeLine{
 font-family:"Traditional Arabic","Noto Naskh Arabic",serif;
-font-size:clamp(39px,10vw,65px);
-font-weight:900;
-line-height:1.9;
-color:#ffe7a6;
-text-shadow:0 3px 2px #553b12,0 0 12px rgba(255,220,130,.55);
+font-size:clamp(39px,10vw,65px);font-weight:900;line-height:1.9;
+color:#ffe7a6;text-shadow:0 3px 2px #553b12,0 0 12px rgba(255,220,130,.55);
 letter-spacing:1px
 }
-
 .welcomeDivider{
-width:120px;
-height:3px;
-margin:8px auto;
-border-radius:10px;
+width:120px;height:3px;margin:8px auto;border-radius:10px;
 background:linear-gradient(90deg,transparent,#f4d68b,transparent)
 }
-
-.welcomeSub{
-color:#e4f8e9;
-font-size:14px;
-letter-spacing:3px;
-margin-top:20px;
-font-weight:600
-}
-
-@keyframes welcomeIn{
-from{opacity:0;transform:translateY(30px) scale(.88)}
-to{opacity:1;transform:translateY(0) scale(1)}
-}
-
-@keyframes starGlow{
-from{opacity:.5;transform:scale(.85) rotate(0deg)}
-to{opacity:1;transform:scale(1.15) rotate(25deg)}
-}
+.welcomeSub{color:#e4f8e9;font-size:14px;letter-spacing:3px;margin-top:20px;font-weight:600}
+@keyframes welcomeIn{from{opacity:0;transform:translateY(30px) scale(.88)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes starGlow{from{opacity:.5;transform:scale(.85)}to{opacity:1;transform:scale(1.15) rotate(25deg)}}
 </style>
 </head>
 
@@ -632,50 +239,35 @@ to{opacity:1;transform:scale(1.15) rotate(25deg)}
 <div id="appShell" class="hidden">
 <main>
 
-<!-- HOME -->
-
 <section id="home" class="page active">
-
-<div class="notice-box">
-<div id="notice" class="notice-text">FN Telecom-এ আপনাকে স্বাগতম।</div>
-</div>
+<div class="notice-box"><div id="notice" class="notice-text">FN Telecom-এ আপনাকে স্বাগতম।</div></div>
 
 <div class="add-balance-banner">
 <div>💰 Add Balance</div>
-<button onclick="showPage('addBalance')">
-+ ব্যালেন্স যোগ করুন
-</button>
+<button onclick="showPage('addBalance')">+ ব্যালেন্স যোগ করুন</button>
 </div>
 
 <div class="card">
-
 <h2>📱 মোবাইল নম্বর</h2>
 <input id="mobile" type="tel" maxlength="11" placeholder="01XXXXXXXXX">
-
 <h2 style="margin-top:13px">📡 অপারেটর নির্বাচন</h2>
-
 <div class="grid">
-
 <div class="operator" onclick="pickOperator('GP')">
 <img class="operator-logo" src="./operator-logos/gp.svg" alt="Grameenphone">
 <span class="operator-name">গ্রামীণফোন</span>
 </div>
-
 <div class="operator" onclick="pickOperator('Banglalink')">
 <img class="operator-logo" src="./operator-logos/banglalink.svg" alt="Banglalink">
 <span class="operator-name">বাংলালিংক</span>
 </div>
-
 <div class="operator" onclick="pickOperator('Robi')">
 <img class="operator-logo" src="./operator-logos/robi.svg" alt="Robi">
 <span class="operator-name">রবি</span>
 </div>
-
 <div class="operator" onclick="pickOperator('Airtel')">
 <img class="operator-logo" src="./operator-logos/airtel.svg" alt="Airtel">
 <span class="operator-name">এয়ারটেল</span>
 </div>
-
 </div>
 </div>
 
@@ -683,15 +275,11 @@ to{opacity:1;transform:scale(1.15) rotate(25deg)}
 <h2>🔥 জনপ্রিয় অফার</h2>
 <div id="homeOffers">অফার লোড হচ্ছে...</div>
 </div>
-
 </section>
-
-<!-- OFFERS -->
 
 <section id="offers" class="page">
 <div class="card">
 <h2>📦 সকল অফার</h2>
-
 <select id="filter" onchange="renderOffers()">
 <option value="all">সকল অপারেটর</option>
 <option value="GP">GP</option>
@@ -699,183 +287,96 @@ to{opacity:1;transform:scale(1.15) rotate(25deg)}
 <option value="Robi">Robi</option>
 <option value="Airtel">Airtel</option>
 </select>
-
 <div id="offerList"></div>
 </div>
 </section>
 
-<!-- ADD BALANCE PAGE -->
-
 <section id="addBalance" class="page">
-
 <div class="card">
-
 <h2>💰 ব্যালেন্স যোগ করুন</h2>
-
 <div class="balance-total">
 <div>আপনার বর্তমান ব্যালেন্স</div>
 <strong id="myBalance">৳০.০০</strong>
 </div>
 
 <h2>পেমেন্ট মাধ্যম নির্বাচন করুন</h2>
-
 <div class="balance-methods">
-
 <div class="balance-method" onclick="selectBalanceMethod('bKash',this)">
-<div class="pay-logo bkash">bKash</div>
-বিকাশ
+<div class="pay-logo bkash">bKash</div>বিকাশ
 </div>
-
 <div class="balance-method" onclick="selectBalanceMethod('Nagad',this)">
-<div class="pay-logo nagad">Nagad</div>
-নগদ
+<div class="pay-logo nagad">Nagad</div>নগদ
 </div>
-
 <div class="balance-method" onclick="selectBalanceMethod('Rocket',this)">
-<div class="pay-logo rocket">Rocket</div>
-রকেট
+<div class="pay-logo rocket">Rocket</div>রকেট
 </div>
-
 </div>
 
 <div id="balancePaymentDetails" class="hidden">
-
 <div class="balance-info">
-
 <div>Send Money করুন এই নম্বরে:</div>
-
-<strong id="balanceReceiver"></strong>
-
-<br>
-
-<button class="copy-btn secondary" onclick="copyBalanceReceiver()">
-নম্বর কপি করুন
-</button>
-
-<div class="payment-note">
-টাকা পাঠানোর পর নিচের তথ্য পূরণ করুন।
+<strong id="balanceReceiver"></strong><br>
+<button class="copy-btn secondary" onclick="copyBalanceReceiver()">নম্বর কপি করুন</button>
+<div class="payment-note">টাকা পাঠানোর পর নিচের তথ্য পূরণ করুন।</div>
 </div>
-
+<input id="balanceAmount" type="number" min="1" max="100000" placeholder="কত টাকা পাঠিয়েছেন?">
+<input id="balanceSenderLast4" type="text" inputmode="numeric" maxlength="4" placeholder="টাকা পাঠানো নম্বরের শেষ ৪ সংখ্যা">
+<button id="submitBalanceBtn" onclick="submitBalanceRequest()" style="width:100%">রিকোয়েস্ট জমা দিন</button>
 </div>
-
-<input
-id="balanceAmount"
-type="number"
-min="1"
-max="100000"
-placeholder="কত টাকা পাঠিয়েছেন?">
-
-<input
-id="balanceSenderLast4"
-type="text"
-inputmode="numeric"
-maxlength="4"
-placeholder="টাকা পাঠানো নম্বরের শেষ ৪ সংখ্যা">
-
-<button id="submitBalanceBtn" onclick="submitBalanceRequest()" style="width:100%">
-রিকোয়েস্ট জমা দিন
-</button>
-
-</div>
-
 </div>
 
 <div class="card">
-
 <h2>📋 আমার ব্যালেন্স রিকোয়েস্ট</h2>
-
-<div id="myBalanceRequests">
-রিকোয়েস্ট লোড হচ্ছে...
+<div id="myBalanceRequests">রিকোয়েস্ট লোড হচ্ছে...</div>
 </div>
-
-</div>
-
 </section>
 
-<!-- ORDERS -->
-
 <section id="orders" class="page">
-
 <div class="card">
 <h2>📋 আমার অর্ডার ও পেমেন্টের অবস্থা</h2>
 <div id="orderStatus">অর্ডার লোড হচ্ছে...</div>
 </div>
 
 <div id="paymentPanel" class="card hidden">
-
 <h2>💳 পেমেন্ট মাধ্যম নির্বাচন করুন</h2>
 <div id="selectedOfferInfo"></div>
-
 <div class="payment-grid">
-
-<div class="pay-option" onclick="selectPayment('bKash')">
-<div class="pay-logo bkash">bKash</div>বিকাশ
+<div class="pay-option" onclick="selectPayment('bKash')"><div class="pay-logo bkash">bKash</div>বিকাশ</div>
+<div class="pay-option" onclick="selectPayment('Nagad')"><div class="pay-logo nagad">Nagad</div>নগদ</div>
+<div class="pay-option" onclick="selectPayment('Rocket')"><div class="pay-logo rocket">Rocket</div>রকেট</div>
 </div>
-
-<div class="pay-option" onclick="selectPayment('Nagad')">
-<div class="pay-logo nagad">Nagad</div>নগদ
-</div>
-
-<div class="pay-option" onclick="selectPayment('Rocket')">
-<div class="pay-logo rocket">Rocket</div>রকেট
-</div>
-
-</div>
-
 <div id="paymentDetails" class="hidden">
-
 <div class="receiver">
 <div>Send Money করুন এই নম্বরে:</div>
 <strong id="receiverNumber"></strong>
 <button class="copy-btn secondary" onclick="copyReceiver()">নম্বর কপি</button>
 <br>পেমেন্টের পরিমাণ: <strong id="paymentAmount"></strong>
 </div>
-
-<div class="payment-note">
-⚠️ অনুগ্রহ করে নির্বাচিত মাধ্যমে উপরের নম্বরে ঠিক পরিমাণ টাকা Send Money করুন। তারপর নিচের তথ্য পূরণ করুন।
-</div>
-
-<input id="senderLast4" type="text" inputmode="numeric" maxlength="4" placeholder="টাকা পাঠানো নম্বরের শেষ ৪ সংখ্যা">
-
-<button id="submitPayment" onclick="submitPayment()" style="width:100%">
-পেমেন্ট তথ্য জমা দিন
-</button>
-
+<div class="payment-note">⚠️ অনুগ্রহ করে নির্বাচিত মাধ্যমে উপরের নম্বরে ঠিক পরিমাণ টাকা Send Money করুন। তারপর নিচের তথ্য পূরণ করুন।</div>
+<input id="senderLast4" type="text" inputmode="numeric" maxlength="4" placeholder="টাকা পাঠানো মোবাইল নম্বরের শেষ ৪ সংখ্যা">
+<button id="submitPayment" onclick="submitPayment()" style="width:100%">পেমেন্ট তথ্য জমা দিন</button>
 </div>
 </div>
 </section>
 
-<!-- CONTACT -->
-
 <section id="contact" class="page">
-
 <div class="card">
 <h2>✉️ FN Telecom-এ মেসেজ পাঠান</h2>
-
 <input id="customerName" placeholder="আপনার নাম">
 <input id="customerPhone" type="tel" maxlength="11" placeholder="আপনার মোবাইল নম্বর">
-
 <textarea id="customerMessage" maxlength="2000" placeholder="আপনার মেসেজ লিখুন..."></textarea>
-
 <button onclick="sendCustomerMessage()">মেসেজ পাঠান</button>
 <div id="sendStatus" class="hint"></div>
 </div>
-
 <div class="card">
 <h2>💬 অ্যাডমিনের উত্তর</h2>
 <div id="myReplies">আপনার পাঠানো মেসেজের উত্তর এখানে দেখা যাবে।</div>
 </div>
-
 </section>
 
-<!-- ADMIN -->
-
 <section id="admin" class="page">
-
 <div class="card">
-
 <h2>🔐 অ্যাডমিন প্যানেল</h2>
-
 <div id="adminGate">
 <p class="hint">অ্যাডমিন PIN দিন।</p>
 <input id="adminPin" type="password" placeholder="Admin PIN">
@@ -884,49 +385,34 @@ placeholder="টাকা পাঠানো নম্বরের শেষ ৪
 </div>
 
 <div id="adminArea" class="hidden">
-
 <h2>💰 মোট ব্যালেন্স রিকোয়েস্ট</h2>
 <div id="adminBalanceSummary"></div>
-
 <hr>
-
 <h2>💳 কাস্টমার ব্যালেন্স রিকোয়েস্ট</h2>
 <div id="adminBalanceRequests">লোড হচ্ছে...</div>
-
 <hr>
-
 <h2>📩 কাস্টমার মেসেজ</h2>
 <div id="adminMessages">লোড হচ্ছে...</div>
-
 <hr>
-
 <h2>💳 পেমেন্টসহ কাস্টমার অর্ডার</h2>
 <div id="adminOrders">লোড হচ্ছে...</div>
-
 <hr>
-
 <h2>➕ নতুন অফার যোগ করুন</h2>
-
 <select id="newOperator">
 <option value="GP">GP</option>
 <option value="Banglalink">Banglalink</option>
 <option value="Robi">Robi</option>
 <option value="Airtel">Airtel</option>
 </select>
-
 <input id="newOfferName" placeholder="অফারের নাম">
 <input id="newOfferPrice" type="number" min="1" placeholder="মূল্য (টাকা)">
 <input id="newOfferValidity" placeholder="মেয়াদ">
-
 <button onclick="addOffer()">অফার যোগ করুন</button>
-
 <h2 style="margin-top:18px">📦 অফার পরিচালনা</h2>
 <div id="adminOfferList"></div>
-
 <h2 style="margin-top:18px">📢 নোটিশ পরিবর্তন</h2>
 <input id="newNotice" placeholder="নতুন নোটিশ">
 <button onclick="saveNotice()">নোটিশ প্রকাশ</button>
-
 </div>
 </div>
 </section>
@@ -940,39 +426,20 @@ placeholder="টাকা পাঠানো নম্বরের শেষ ৪
 <button onclick="showPage('contact')">✉️<br>মেসেজ</button>
 <button id="adminNav" class="hidden" onclick="showPage('admin')">⚙️<br>Admin</button>
 </nav>
-
 </div>
 
 <script type="module">
 
-import {
-initializeApp
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
 import {
-getAuth,
-onAuthStateChanged,
-GoogleAuthProvider,
-signInWithPopup,
-setPersistence,
-browserLocalPersistence
+getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,
+setPersistence,browserLocalPersistence
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 import {
-getFirestore,
-collection,
-addDoc,
-query,
-orderBy,
-onSnapshot,
-doc,
-getDoc,
-setDoc,
-updateDoc,
-deleteDoc,
-where,
-serverTimestamp,
-runTransaction
+getFirestore,collection,addDoc,query,orderBy,onSnapshot,
+doc,getDoc,setDoc,updateDoc,deleteDoc,where,serverTimestamp,runTransaction
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig={
@@ -988,27 +455,17 @@ measurementId:"G-N325EFWEXN"
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
-
 const googleProvider=new GoogleAuthProvider();
 googleProvider.setCustomParameters({prompt:"select_account"});
 
 const $=id=>document.getElementById(id);
 
-let uid=null;
-let offers=[];
-let adminUnlocked=false;
-let isAdmin=false;
-let pendingOffer=null;
-let pendingPhone="";
-let selectedPaymentMethod="";
-let selectedBalanceMethod="";
-let unsubs=[];
-let appStarted=false;
-let adminStarted=false;
+let uid=null,offers=[],adminUnlocked=false,isAdmin=false;
+let pendingOffer=null,pendingPhone="",selectedPaymentMethod="";
+let selectedBalanceMethod="",unsubs=[],appStarted=false,adminStarted=false;
 
 const ADMIN_PIN="FN2026";
 const ADMIN_EMAIL="faiyaazfahim608@gmail.com";
-
 const allowedOperators=["GP","Banglalink","Robi","Airtel"];
 
 const paymentNumbers={
@@ -1025,79 +482,50 @@ Airtel:"./operator-logos/airtel.svg"
 };
 
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#39;"
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
 }[c]));
 
 const money=v=>Number(v||0).toFixed(2);
 
 function watch(ref,cb){
-
 const unsub=onSnapshot(ref,cb,e=>{
 console.error(e);
 alert("Firebase সমস্যা: "+e.message);
 });
-
 unsubs.push(unsub);
-
 }
 
 function statusLabel(status){
-
-const labels={
-Pending:"অপেক্ষমাণ",
-Processing:"প্রসেসিং হচ্ছে",
-Successful:"সম্পন্ন",
-Cancelled:"বাতিল"
-};
-
+const labels={Pending:"অপেক্ষমাণ",Processing:"প্রসেসিং হচ্ছে",Successful:"সম্পন্ন",Cancelled:"বাতিল"};
 return labels[status]||status||"অপেক্ষমাণ";
-
 }
 
 function statusClass(status){
-
-return status==="Successful"?"success":
-status==="Cancelled"?"cancel":
-status==="Processing"?"processing":"";
-
+return status==="Successful"?"success":status==="Cancelled"?"cancel":status==="Processing"?"processing":"";
 }
 
 /* GOOGLE LOGIN */
 
 window.googleLogin=async()=>{
-
 const btn=$("googleLoginBtn");
 const message=$("authMessage");
-
 btn.disabled=true;
 btn.innerText="Google দিয়ে প্রবেশ করা হচ্ছে...";
 message.innerText="";
-
 try{
-
 const result=await signInWithPopup(auth,googleProvider);
 const user=result.user;
-
 const userRef=doc(db,"users",user.uid);
 const userSnap=await getDoc(userRef);
 
 if(userSnap.exists()){
-
-// আগের ব্যালেন্স অপরিবর্তিত থাকবে
 await updateDoc(userRef,{
 name:user.displayName||"",
 email:user.email||"",
 photoURL:user.photoURL||"",
 lastLogin:serverTimestamp()
 });
-
 }else{
-
-// নতুন অ্যাকাউন্ট হলে একবারই শূন্য ব্যালেন্স তৈরি হবে
 await setDoc(userRef,{
 name:user.displayName||"",
 email:user.email||"",
@@ -1105,33 +533,18 @@ photoURL:user.photoURL||"",
 balance:0,
 lastLogin:serverTimestamp()
 });
-
 }
-
 message.innerText="লগইন সফল হয়েছে।";
-
 }catch(e){
-
 console.error(e);
-
 let errorText=e.message;
-
-if(e.code==="auth/popup-closed-by-user")
-errorText="লগইন সম্পন্ন হওয়ার আগেই উইন্ডো বন্ধ হয়েছে। আবার চেষ্টা করুন।";
-
-else if(e.code==="auth/unauthorized-domain")
-errorText="Firebase Authentication-এ ওয়েবসাইটের ডোমেইন অনুমোদন করতে হবে।";
-
-else if(e.code==="auth/popup-blocked")
-errorText="ব্রাউজার পপআপ বন্ধ করেছে। পপআপ অনুমোদন করে আবার চেষ্টা করুন।";
-
+if(e.code==="auth/popup-closed-by-user")errorText="লগইন সম্পন্ন হওয়ার আগেই উইন্ডো বন্ধ হয়েছে। আবার চেষ্টা করুন।";
+else if(e.code==="auth/unauthorized-domain")errorText="Firebase Authentication-এ ওয়েবসাইটের ডোমেইন অনুমোদন করতে হবে।";
+else if(e.code==="auth/popup-blocked")errorText="ব্রাউজার পপআপ বন্ধ করেছে। পপআপ অনুমোদন করে আবার চেষ্টা করুন।";
 message.innerText="Google লগইন করা যায়নি: "+errorText;
-
 btn.disabled=false;
 btn.innerText="🌐 Google দিয়ে লগইন / রেজিস্ট্রেশন";
-
 }
-
 };
 
 await setPersistence(auth,browserLocalPersistence);
@@ -1139,215 +552,86 @@ await setPersistence(auth,browserLocalPersistence);
 /* AUTH CHECK */
 
 onAuthStateChanged(auth,async user=>{
-
-const isGoogleUser=!!user&&!user.isAnonymous&&
-user.providerData.some(p=>p.providerId==="google.com");
-
+const isGoogleUser=!!user&&!user.isAnonymous&&user.providerData.some(p=>p.providerId==="google.com");
 if(isGoogleUser){
-
 uid=user.uid;
-
-isAdmin=user.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase()
-&&user.emailVerified===true;
-
+isAdmin=user.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase()&&user.emailVerified===true;
 $("adminNav").classList.toggle("hidden",!isAdmin);
 $("authScreen").classList.add("hidden");
 $("appShell").classList.remove("hidden");
-
-if(!appStarted){
-
-appStarted=true;
-startApp();
-
-}
-
+if(!appStarted){appStarted=true;startApp();}
 }else{
-
-uid=null;
-isAdmin=false;
-adminUnlocked=false;
-adminStarted=false;
-
+uid=null;isAdmin=false;adminUnlocked=false;adminStarted=false;
 $("adminNav").classList.add("hidden");
 $("appShell").classList.add("hidden");
 $("authScreen").classList.remove("hidden");
-
 appStarted=false;
-
 unsubs.forEach(unsub=>unsub());
 unsubs=[];
-
 $("adminGate").classList.remove("hidden");
 $("adminArea").classList.add("hidden");
-
 }
-
 });
 
 /* APP START */
 
 function startApp(){
 
-/* OFFERS */
-
 watch(collection(db,"offers"),s=>{
-
 offers=s.docs.map(d=>({id:d.id,...d.data()}));
-
-renderOffers();
-renderHomeOffers();
-renderAdminOffers();
-
+renderOffers();renderHomeOffers();renderAdminOffers();
 });
-
-/* NOTICE */
 
 watch(doc(db,"settings","notice"),s=>{
-
-$("notice").innerText=s.exists()
-?s.data().text
-:"FN Telecom-এ আপনাকে স্বাগতম।";
-
+$("notice").innerText=s.exists()?s.data().text:"FN Telecom-এ আপনাকে স্বাগতম।";
 });
-
-/* CUSTOMER BALANCE */
 
 watch(doc(db,"users",uid),s=>{
-
-const balance=s.exists()
-?Number(s.data().balance||0):0;
-
+const balance=s.exists()?Number(s.data().balance||0):0;
 $("myBalance").innerText="৳"+money(balance);
-
 });
 
-/* CUSTOMER BALANCE REQUESTS */
-
-watch(query(
-collection(db,"balanceRequests"),
-where("sessionId","==",uid)
-),s=>{
-
-const requests=s.docs.map(d=>({
-id:d.id,...d.data()
-}));
-
-requests.sort((a,b)=>
-(b.createdAt?.seconds||0)-
-(a.createdAt?.seconds||0)
-);
-
+watch(query(collection(db,"balanceRequests"),where("sessionId","==",uid)),s=>{
+const requests=s.docs.map(d=>({id:d.id,...d.data()}));
+requests.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
 $("myBalanceRequests").innerHTML=requests.map(x=>`
-
 <div class="balance-entry">
-
-<b>রিকোয়েস্ট: ৳${money(x.amount)}</b>
-
-<br>
-মাধ্যম: ${esc(x.paymentMethod)}
-
-<br>
-টাকা পাঠানো নম্বরের শেষ ৪ সংখ্যা:
-<b>${esc(x.senderLast4)}</b>
-
-<br>
-আপনার যোগ হওয়া ব্যালেন্স:
-<b>৳${money(x.approvedAmount||0)}</b>
-
-<br>
-
+<b>রিকোয়েস্ট: ৳${money(x.amount)}</b><br>
+মাধ্যম: ${esc(x.paymentMethod)}<br>
+টাকা পাঠানো নম্বরের শেষ ৪ সংখ্যা: <b>${esc(x.senderLast4)}</b><br>
+আপনার যোগ হওয়া ব্যালেন্স: <b>৳${money(x.approvedAmount||0)}</b><br>
 <span class="tag ${statusClass(x.status)}">
-${x.status==="Successful"?"ব্যালেন্স যোগ হয়েছে":
-x.status==="Cancelled"?"বাতিল":"যাচাই অপেক্ষমাণ"}
+${x.status==="Successful"?"ব্যালেন্স যোগ হয়েছে":x.status==="Cancelled"?"বাতিল":"যাচাই অপেক্ষমাণ"}
 </span>
-
-</div>
-
-`).join("")||"এখনো কোনো ব্যালেন্স রিকোয়েস্ট নেই।";
-
+</div>`).join("")||"এখনো কোনো ব্যালেন্স রিকোয়েস্ট নেই।";
 });
 
-/* CUSTOMER ORDERS */
-
-watch(query(
-collection(db,"orders"),
-where("sessionId","==",uid)
-),s=>{
-
+watch(query(collection(db,"orders"),where("sessionId","==",uid)),s=>{
 const myOrders=s.docs.map(d=>({id:d.id,...d.data()}));
-
-myOrders.sort((a,b)=>
-(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)
-);
-
+myOrders.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
 $("orderStatus").innerHTML=myOrders.map(x=>`
-
 <div class="entry">
-
 <b>📦 ${esc(x.offer)}</b>
-
-<span class="tag ${statusClass(x.status)}">
-${esc(statusLabel(x.status))}
-</span>
-
-<br>
-<span class="hint">অর্ডার আইডি: ${esc(x.id)}</span>
-
-<br>
-মোবাইল নম্বর: ${esc(x.phone)}
-
-<br>
-অপারেটর: ${esc(x.operator)}
-
-<br>
-মূল্য: ৳${money(x.price)}
-
-<br>
-পেমেন্ট মাধ্যম: ${esc(x.paymentMethod||"-")}
-
-<br>
-পেমেন্ট নম্বরের শেষ ৪ সংখ্যা: ${esc(x.senderLast4||"-")}
-
-<br>
+<span class="tag ${statusClass(x.status)}">${esc(statusLabel(x.status))}</span><br>
+<span class="hint">অর্ডার আইডি: ${esc(x.id)}</span><br>
+মোবাইল নম্বর: ${esc(x.phone)}<br>
+অপারেটর: ${esc(x.operator)}<br>
+মূল্য: ৳${money(x.price)}<br>
+পেমেন্ট মাধ্যম: ${esc(x.paymentMethod||"-")}<br>
+পেমেন্ট নম্বরের শেষ ৪ সংখ্যা: ${esc(x.senderLast4||"-")}<br>
 পেমেন্ট যাচাই: ${esc(x.paymentStatus||"যাচাই অপেক্ষমাণ")}
-
-</div>
-
-`).join("")||"এখনো কোনো অর্ডার করা হয়নি।";
-
+</div>`).join("")||"এখনো কোনো অর্ডার করা হয়নি।";
 });
 
-/* CUSTOMER MESSAGES */
-
-watch(query(
-collection(db,"messages"),
-where("sessionId","==",uid)
-),s=>{
-
+watch(query(collection(db,"messages"),where("sessionId","==",uid)),s=>{
 const mine=s.docs.map(d=>({id:d.id,...d.data()}));
-
-mine.sort((a,b)=>
-(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)
-);
-
+mine.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
 $("myReplies").innerHTML=mine.map(x=>`
-
 <div class="entry">
-
-<b>আপনার মেসেজ:</b> ${esc(x.message)}
-
-<br>
+<b>আপনার মেসেজ:</b> ${esc(x.message)}<br>
 <span class="tag">${esc(x.status||"পাঠানো হয়েছে")}</span>
-
-${x.reply
-?`<br><b>অ্যাডমিনের উত্তর:</b> ${esc(x.reply)}`
-:"<br><span class='hint'>উত্তরের অপেক্ষায়...</span>"
-}
-
-</div>
-
-`).join("")||"এখনো কোনো মেসেজ পাঠাননি।";
-
+${x.reply?`<br><b>অ্যাডমিনের উত্তর:</b> ${esc(x.reply)}`:"<br><span class='hint'>উত্তরের অপেক্ষায়...</span>"}
+</div>`).join("")||"এখনো কোনো মেসেজ পাঠাননি।";
 });
 
 }
@@ -1355,1239 +639,512 @@ ${x.reply
 /* PAGE NAVIGATION */
 
 window.showPage=id=>{
-
-if(id==="admin"&&!isAdmin){
-
-alert("আপনার Admin প্যানেল ব্যবহারের অনুমতি নেই।");
-return;
-
-}
-
-document.querySelectorAll("#appShell .page")
-.forEach(p=>p.classList.remove("active"));
-
+if(id==="admin"&&!isAdmin){alert("আপনার Admin প্যানেল ব্যবহারের অনুমতি নেই।");return;}
+document.querySelectorAll("#appShell .page").forEach(p=>p.classList.remove("active"));
 $(id).classList.add("active");
-
 };
 
 /* OPERATOR */
 
 window.pickOperator=op=>{
-
 if(!allowedOperators.includes(op))return;
-
 $("filter").value=op;
-
 showPage("offers");
-
 renderOffers();
-
 };
 
-/* OFFER TYPE */
-
 function getOfferType(name){
-
 const text=String(name||"").toLowerCase();
-
 const hasData=/gb|গিবি|জিবি/.test(text);
 const hasMinute=/min|minute|মিনিট/.test(text);
-
 if(hasData&&hasMinute)return "Bundle";
 if(hasData)return "Data";
 if(hasMinute)return "Minute";
-
 return "Offer";
-
 }
-
-/* OFFER CARD */
 
 function offerCard(o){
-
 const operator=o.operator;
-
 if(!allowedOperators.includes(operator))return "";
-
 const logo=operatorLogos[operator]||"";
 const type=getOfferType(o.name);
-
 return `
-
 <div class="offer ${operator.toLowerCase()}">
-
 <div class="offer-type">${type}</div>
-
 <div class="offer-content">
-
 <strong>${esc(o.name)}</strong>
-
-<div class="offer-operator">
-${esc(operator)} · ${esc(o.validity)}
+<div class="offer-operator">${esc(operator)} · ${esc(o.validity)}</div>
 </div>
-
-</div>
-
-<div class="offer-price">
-৳${money(o.price)}
-</div>
-
-<div class="offer-logo-box">
-<img src="${logo}" alt="${esc(operator)}">
-</div>
-
-<button class="offer-buy" onclick="placeOrder('${o.id}')">
-অফার কিনুন
-</button>
-
-</div>
-
-`;
-
+<div class="offer-price">৳${money(o.price)}</div>
+<div class="offer-logo-box"><img src="${logo}" alt="${esc(operator)}"></div>
+<button class="offer-buy" onclick="placeOrder('${o.id}')">অফার কিনুন</button>
+</div>`;
 }
 
-/* OFFER LIST */
-
 window.renderOffers=()=>{
-
 const f=$("filter").value;
-
-const filtered=offers.filter(o=>
-o.active!==false&&
-allowedOperators.includes(o.operator)&&
-(f==="all"||o.operator===f)
-);
-
-$("offerList").innerHTML=filtered.length
-?`<div class="offer-list">${filtered.map(offerCard).join("")}</div>`
-:"কোনো অফার নেই।";
-
+const filtered=offers.filter(o=>o.active!==false&&allowedOperators.includes(o.operator)&&(f==="all"||o.operator===f));
+$("offerList").innerHTML=filtered.length?`<div class="offer-list">${filtered.map(offerCard).join("")}</div>`:"কোনো অফার নেই।";
 };
 
-/* HOME OFFERS */
-
 function renderHomeOffers(){
-
-const popular=offers.filter(o=>
-o.active!==false&&allowedOperators.includes(o.operator)
-).slice(0,3);
-
-$("homeOffers").innerHTML=popular.length
-?`<div class="offer-list">${popular.map(offerCard).join("")}</div>`
-:"এখনো কোনো অফার যোগ করা হয়নি।";
-
+const popular=offers.filter(o=>o.active!==false&&allowedOperators.includes(o.operator)).slice(0,3);
+$("homeOffers").innerHTML=popular.length?`<div class="offer-list">${popular.map(offerCard).join("")}</div>`:"এখনো কোনো অফার যোগ করা হয়নি।";
 }
 
 /* ORDER */
 
 window.placeOrder=id=>{
-
 const o=offers.find(x=>x.id===id&&x.active!==false);
 const phone=$("mobile").value.trim();
-
-if(!o||!allowedOperators.includes(o.operator)){
-
-alert("এই অফারটি বর্তমানে চালু নেই।");
-return;
-
-}
-
-if(!/^01[3-9]\d{8}$/.test(phone)){
-
-alert("সঠিক ১১ ডিজিটের মোবাইল নম্বর লিখুন।");
-showPage("home");
-return;
-
-}
-
-pendingOffer=o;
-pendingPhone=phone;
-selectedPaymentMethod="";
-
+if(!o||!allowedOperators.includes(o.operator)){alert("এই অফারটি বর্তমানে চালু নেই।");return;}
+if(!/^01[3-9]\d{8}$/.test(phone)){alert("সঠিক ১১ ডিজিটের মোবাইল নম্বর লিখুন।");showPage("home");return;}
+pendingOffer=o;pendingPhone=phone;selectedPaymentMethod="";
 $("paymentPanel").classList.remove("hidden");
 $("paymentDetails").classList.add("hidden");
-
 $("selectedOfferInfo").innerHTML=`
-
 <p><b>অফার:</b> ${esc(o.name)}</p>
 <p><b>অপারেটর:</b> ${esc(o.operator)}</p>
 <p><b>মোবাইল নম্বর:</b> ${esc(phone)}</p>
-<p><b>মোট মূল্য:</b> ৳${money(o.price)}</p>
-
-`;
-
-document.querySelectorAll(".pay-option")
-.forEach(x=>x.classList.remove("selected"));
-
+<p><b>মোট মূল্য:</b> ৳${money(o.price)}</p>`;
+document.querySelectorAll(".pay-option").forEach(x=>x.classList.remove("selected"));
 showPage("orders");
-
 };
 
-/* OFFER PAYMENT */
-
 window.selectPayment=method=>{
-
 if(!pendingOffer)return;
-
 selectedPaymentMethod=method;
-
-document.querySelectorAll(".pay-option")
-.forEach(x=>x.classList.remove("selected"));
-
+document.querySelectorAll(".pay-option").forEach(x=>x.classList.remove("selected"));
 const index={bKash:0,Nagad:1,Rocket:2}[method];
-
-document.querySelectorAll(".pay-option")[index]
-.classList.add("selected");
-
+document.querySelectorAll(".pay-option")[index].classList.add("selected");
 $("receiverNumber").innerText=paymentNumbers[method];
 $("paymentAmount").innerText="৳"+money(pendingOffer.price);
-
 $("paymentDetails").classList.remove("hidden");
-
 };
 
 window.copyReceiver=async()=>{
-
-try{
-
-await navigator.clipboard.writeText(
-paymentNumbers[selectedPaymentMethod]
-);
-
-alert("পেমেন্ট নম্বর কপি হয়েছে।");
-
-}catch(e){
-
-alert("নম্বরটি হাতে কপি করুন: "+
-paymentNumbers[selectedPaymentMethod]);
-
-}
-
+try{await navigator.clipboard.writeText(paymentNumbers[selectedPaymentMethod]);alert("পেমেন্ট নম্বর কপি হয়েছে।");}
+catch(e){alert("নম্বরটি হাতে কপি করুন: "+paymentNumbers[selectedPaymentMethod]);}
 };
 
 window.submitPayment=async()=>{
-
 if(!pendingOffer||!selectedPaymentMethod)return;
-
 const last4=$("senderLast4").value.trim();
-
-if(!/^\d{4}$/.test(last4)){
-
-alert("টাকা পাঠানো মোবাইল নম্বরের শেষ ৪টি সংখ্যা লিখুন।");
-return;
-
-}
-
-const btn=$("submitPayment");
-
-btn.disabled=true;
-btn.innerText="জমা হচ্ছে...";
-
+if(!/^\d{4}$/.test(last4)){alert("টাকা পাঠানো মোবাইল নম্বরের শেষ ৪টি সংখ্যা লিখুন।");return;}
+const btn=$("submitPayment");btn.disabled=true;btn.innerText="জমা হচ্ছে...";
 try{
-
 await addDoc(collection(db,"orders"),{
-
-sessionId:uid,
-phone:pendingPhone,
-offer:pendingOffer.name,
-operator:pendingOffer.operator,
-price:Number(pendingOffer.price),
-paymentMethod:selectedPaymentMethod,
-receiverNumber:paymentNumbers[selectedPaymentMethod],
-senderLast4:last4,
-paymentStatus:"Verification Pending",
-status:"Pending",
+sessionId:uid,phone:pendingPhone,offer:pendingOffer.name,
+operator:pendingOffer.operator,price:Number(pendingOffer.price),
+paymentMethod:selectedPaymentMethod,receiverNumber:paymentNumbers[selectedPaymentMethod],
+senderLast4:last4,paymentStatus:"Verification Pending",status:"Pending",
 createdAt:serverTimestamp()
-
 });
-
-$("paymentPanel").classList.add("hidden");
-$("senderLast4").value="";
-
-pendingOffer=null;
-selectedPaymentMethod="";
-
-btn.disabled=false;
-btn.innerText="পেমেন্ট তথ্য জমা দিন";
-
+$("paymentPanel").classList.add("hidden");$("senderLast4").value="";
+pendingOffer=null;selectedPaymentMethod="";
+btn.disabled=false;btn.innerText="পেমেন্ট তথ্য জমা দিন";
 alert("আপনার অর্ডার জমা হয়েছে।");
-
-}catch(e){
-
-alert("অর্ডার জমা হয়নি: "+e.message);
-
-btn.disabled=false;
-btn.innerText="পেমেন্ট তথ্য জমা দিন";
-
-}
-
+}catch(e){alert("অর্ডার জমা হয়নি: "+e.message);btn.disabled=false;btn.innerText="পেমেন্ট তথ্য জমা দিন";}
 };
 
 /* ADD BALANCE PAYMENT */
 
 window.selectBalanceMethod=(method,el)=>{
-
 selectedBalanceMethod=method;
-
-document.querySelectorAll(".balance-method")
-.forEach(x=>x.classList.remove("selected"));
-
+document.querySelectorAll(".balance-method").forEach(x=>x.classList.remove("selected"));
 el.classList.add("selected");
-
 $("balanceReceiver").innerText=paymentNumbers[method];
 $("balancePaymentDetails").classList.remove("hidden");
-
 };
 
 window.copyBalanceReceiver=async()=>{
-
 if(!selectedBalanceMethod)return;
-
-try{
-
-await navigator.clipboard.writeText(
-paymentNumbers[selectedBalanceMethod]
-);
-
-alert("পেমেন্ট নম্বর কপি হয়েছে।");
-
-}catch(e){
-
-alert("নম্বরটি হাতে কপি করুন: "+
-paymentNumbers[selectedBalanceMethod]);
-
-}
-
+try{await navigator.clipboard.writeText(paymentNumbers[selectedBalanceMethod]);alert("পেমেন্ট নম্বর কপি হয়েছে।");}
+catch(e){alert("নম্বরটি হাতে কপি করুন: "+paymentNumbers[selectedBalanceMethod]);}
 };
 
-/* SUBMIT BALANCE REQUEST */
-
 window.submitBalanceRequest=async()=>{
-
-if(!uid||!selectedBalanceMethod){
-
-alert("প্রথমে পেমেন্ট মাধ্যম নির্বাচন করুন।");
-return;
-
-}
-
+if(!uid||!selectedBalanceMethod){alert("প্রথমে পেমেন্ট মাধ্যম নির্বাচন করুন।");return;}
 const amount=Number($("balanceAmount").value);
 const last4=$("balanceSenderLast4").value.trim();
-
-if(!Number.isFinite(amount)||amount<1||amount>100000){
-
-alert("১ থেকে ১,০০,০০০ টাকার মধ্যে সঠিক পরিমাণ লিখুন।");
-return;
-
-}
-
-if(!/^\d{4}$/.test(last4)){
-
-alert("টাকা পাঠানো নম্বরের শেষ ৪ সংখ্যা লিখুন।");
-return;
-
-}
+if(!Number.isFinite(amount)||amount<1||amount>100000){alert("১ থেকে ১,০০,০০০ টাকার মধ্যে সঠিক পরিমাণ লিখুন।");return;}
+if(!/^\d{4}$/.test(last4)){alert("টাকা পাঠানো নম্বরের শেষ ৪ সংখ্যা লিখুন।");return;}
 
 const btn=$("submitBalanceBtn");
-
-btn.disabled=true;
-btn.innerText="রিকোয়েস্ট জমা হচ্ছে...";
-
+btn.disabled=true;btn.innerText="রিকোয়েস্ট জমা হচ্ছে...";
 try{
-
 const user=auth.currentUser;
-
 await addDoc(collection(db,"balanceRequests"),{
-
-sessionId:uid,
-customerName:user?.displayName||"",
-customerEmail:user?.email||"",
-amount,
-paymentMethod:selectedBalanceMethod,
-receiverNumber:paymentNumbers[selectedBalanceMethod],
-senderLast4:last4,
-status:"Pending",
-approvedAmount:0,
-createdAt:serverTimestamp()
-
+sessionId:uid,customerName:user?.displayName||"",
+customerEmail:user?.email||"",amount,paymentMethod:selectedBalanceMethod,
+receiverNumber:paymentNumbers[selectedBalanceMethod],senderLast4:last4,
+status:"Pending",approvedAmount:0,createdAt:serverTimestamp()
 });
-
 $("balanceAmount").value="";
 $("balanceSenderLast4").value="";
-
-btn.disabled=false;
-btn.innerText="রিকোয়েস্ট জমা দিন";
-
+btn.disabled=false;btn.innerText="রিকোয়েস্ট জমা দিন";
 alert("আপনার ব্যালেন্স রিকোয়েস্ট জমা হয়েছে। অ্যাডমিন যাচাই করে ব্যালেন্স যোগ করবেন।");
-
 }catch(e){
-
-console.error(e);
-
-alert("রিকোয়েস্ট জমা হয়নি: "+e.message);
-
-btn.disabled=false;
-btn.innerText="রিকোয়েস্ট জমা দিন";
-
+console.error(e);alert("রিকোয়েস্ট জমা হয়নি: "+e.message);
+btn.disabled=false;btn.innerText="রিকোয়েস্ট জমা দিন";
 }
-
 };
 
 /* CUSTOMER MESSAGE */
 
 window.sendCustomerMessage=async()=>{
-
 const name=$("customerName").value.trim();
 const phone=$("customerPhone").value.trim();
 const message=$("customerMessage").value.trim();
-
-if(!name||!/^01[3-9]\d{8}$/.test(phone)||message.length<2){
-
-$("sendStatus").innerText="নাম, সঠিক নম্বর ও মেসেজ লিখুন।";
-return;
-
-}
-
+if(!name||!/^01[3-9]\d{8}$/.test(phone)||message.length<2){$("sendStatus").innerText="নাম, সঠিক নম্বর ও মেসেজ লিখুন।";return;}
 try{
-
 await addDoc(collection(db,"messages"),{
-
-sessionId:uid,
-name,
-phone,
-message,
-status:"নতুন",
-reply:"",
+sessionId:uid,name,phone,message,status:"নতুন",reply:"",
 createdAt:serverTimestamp()
-
 });
-
 $("customerMessage").value="";
 $("sendStatus").innerText="আপনার মেসেজ পাঠানো হয়েছে।";
-
-}catch(e){
-
-$("sendStatus").innerText="মেসেজ পাঠানো যায়নি: "+e.message;
-
-}
-
+}catch(e){$("sendStatus").innerText="মেসেজ পাঠানো যায়নি: "+e.message;}
 };
 
 /* ADMIN */
 
 window.unlockAdmin=()=>{
-
-if(!isAdmin){
-
-alert("আপনি Admin নন।");
-return;
-
-}
-
-if($("adminPin").value!==ADMIN_PIN){
-
-$("pinError").innerText="PIN সঠিক নয়।";
-return;
-
-}
-
+if(!isAdmin){alert("আপনি Admin নন।");return;}
+if($("adminPin").value!==ADMIN_PIN){$("pinError").innerText="PIN সঠিক নয়।";return;}
 adminUnlocked=true;
-
 $("adminGate").classList.add("hidden");
 $("adminArea").classList.remove("hidden");
-
-if(!adminStarted){
-
-adminStarted=true;
-loadAdmin();
-
-}
-
+if(!adminStarted){adminStarted=true;loadAdmin();}
 renderAdminOffers();
-
 };
 
-/* ADMIN LOAD */
-
 function loadAdmin(){
-
 if(!isAdmin||!adminUnlocked)return;
 
 /* ADMIN BALANCE REQUESTS */
 
-watch(query(
-collection(db,"balanceRequests"),
-orderBy("createdAt","desc")
-),s=>{
-
-const requests=s.docs.map(d=>({
-id:d.id,...d.data()
-}));
-
-let total=0;
-let pending=0;
-let successful=0;
-
+watch(query(collection(db,"balanceRequests"),orderBy("createdAt","desc")),s=>{
+const requests=s.docs.map(d=>({id:d.id,...d.data()}));
+let total=0,pending=0,successful=0;
 requests.forEach(x=>{
-
 total+=Number(x.amount||0);
-
 if(x.status==="Pending")pending++;
 if(x.status==="Successful")successful++;
-
 });
-
 $("adminBalanceSummary").innerHTML=`
-
 <div class="balance-total">
-<div>মোট রিকোয়েস্ট</div>
-<strong>${requests.length}</strong>
-<br>
-অপেক্ষমাণ: ${pending} টি
-<br>
-সম্পন্ন: ${successful} টি
-<br>
+<div>মোট রিকোয়েস্ট</div><strong>${requests.length}</strong><br>
+অপেক্ষমাণ: ${pending} টি<br>সম্পন্ন: ${successful} টি<br>
 মোট চাওয়া টাকা: ৳${money(total)}
-</div>
-
-`;
+</div>`;
 
 $("adminBalanceRequests").innerHTML=requests.map(x=>`
-
 <div class="balance-entry">
-
-<b>💰 রিকোয়েস্ট: ৳${money(x.amount)}</b>
-
-<br>
-কাস্টমারের নাম: ${esc(x.customerName||"-")}
-
-<br>
-ইমেইল: ${esc(x.customerEmail||"-")}
-
-<br>
-কাস্টমার UID: ${esc(x.sessionId)}
-
-<br>
-পেমেন্ট মাধ্যম: ${esc(x.paymentMethod)}
-
-<br>
-পেমেন্ট নম্বরের শেষ ৪ সংখ্যা:
-<b>${esc(x.senderLast4)}</b>
-
-<br>
-যে নম্বরে টাকা পাঠিয়েছে: ${esc(x.receiverNumber)}
-
-<br>
+<b>💰 রিকোয়েস্ট: ৳${money(x.amount)}</b><br>
+কাস্টমারের নাম: ${esc(x.customerName||"-")}<br>
+ইমেইল: ${esc(x.customerEmail||"-")}<br>
+কাস্টমার UID: ${esc(x.sessionId)}<br>
+পেমেন্ট মাধ্যম: ${esc(x.paymentMethod)}<br>
+পেমেন্ট নম্বরের শেষ ৪ সংখ্যা: <b>${esc(x.senderLast4)}</b><br>
+যে নম্বরে টাকা পাঠিয়েছে: ${esc(x.receiverNumber)}<br>
 রিকোয়েস্টের অবস্থা:
-
-<span class="tag ${statusClass(x.status)}">
-${esc(statusLabel(x.status))}
-</span>
-
-${x.status==="Successful"?`
-
-<br>
-যোগ করা ব্যালেন্স:
-<b>৳${money(x.approvedAmount)}</b>
-
-`:""}
-
+<span class="tag ${statusClass(x.status)}">${esc(statusLabel(x.status))}</span>
+${x.status==="Successful"?`<br>যোগ করা ব্যালেন্স: <b>৳${money(x.approvedAmount)}</b>`:""}
 ${x.status==="Pending"?`
-
 <hr>
-
 <b>কাস্টমারকে কত টাকা ব্যালেন্স দেবেন?</b>
-
-<input
-id="approveAmount_${x.id}"
-type="number"
-min="0.01"
-step="0.01"
-max="100000"
-value="${Number(x.amount||0)}"
-placeholder="ব্যালেন্সের পরিমাণ লিখুন">
-
-<button onclick="approveBalance('${x.id}')">
-✅ ব্যালেন্স যোগ করুন
-</button>
-
-<button class="red" onclick="rejectBalance('${x.id}')">
-❌ রিকোয়েস্ট বাতিল
-</button>
-
-`:""}
-
-</div>
-
-`).join("")||"কোনো ব্যালেন্স রিকোয়েস্ট নেই।";
-
+<input id="approveAmount_${x.id}" type="number" min="0.01" step="0.01" max="100000" value="${Number(x.amount||0)}" placeholder="ব্যালেন্সের পরিমাণ লিখুন">
+<button onclick="approveBalance('${x.id}')">✅ ব্যালেন্স যোগ করুন</button>
+<button class="red" onclick="rejectBalance('${x.id}')">❌ রিকোয়েস্ট বাতিল</button>`:""}
+</div>`).join("")||"কোনো ব্যালেন্স রিকোয়েস্ট নেই।";
 });
 
 /* ADMIN MESSAGES */
 
-watch(query(
-collection(db,"messages"),
-orderBy("createdAt","desc")
-),s=>{
-
+watch(query(collection(db,"messages"),orderBy("createdAt","desc")),s=>{
 $("adminMessages").innerHTML=s.docs.map(d=>{
-
 const x=d.data();
-
 return `
-
 <div class="entry">
-
-<b>${esc(x.name)}</b> · ${esc(x.phone)}
-
-<br>
-${esc(x.message)}
-
-<br>
+<b>${esc(x.name)}</b> · ${esc(x.phone)}<br>
+${esc(x.message)}<br>
 <span class="tag">${esc(x.status||"নতুন")}</span>
-
 ${x.reply?`<br><b>আগের উত্তর:</b> ${esc(x.reply)}`:""}
-
 <textarea id="reply_${d.id}" placeholder="কাস্টমারকে উত্তর লিখুন">${esc(x.reply||"")}</textarea>
-
-<button onclick="replyMessage('${d.id}')">
-উত্তর পাঠান
-</button>
-
-</div>
-
-`;
-
+<button onclick="replyMessage('${d.id}')">উত্তর পাঠান</button>
+</div>`;
 }).join("")||"কোনো মেসেজ নেই।";
-
 });
 
 /* ADMIN ORDERS */
 
-watch(query(
-collection(db,"orders"),
-orderBy("createdAt","desc")
-),s=>{
-
+watch(query(collection(db,"orders"),orderBy("createdAt","desc")),s=>{
 $("adminOrders").innerHTML=s.docs.map(d=>{
-
 const x=d.data();
-
 return `
-
 <div class="entry">
-
-<b>📦 ${esc(x.offer)}</b>
-
-<br>
-অর্ডার আইডি: ${esc(d.id)}
-
-<br>
-কাস্টমারের নম্বর: ${esc(x.phone)}
-
-<br>
-অপারেটর: ${esc(x.operator)}
-
-<br>
-অফারের মূল্য: ৳${money(x.price)}
-
-<hr>
-
-<b>💳 পেমেন্ট তথ্য</b>
-
-<br>
-মাধ্যম: ${esc(x.paymentMethod||"পুরোনো অর্ডার")}
-
-<br>
-পেমেন্ট নম্বরের শেষ ৪ সংখ্যা:
-<b>${esc(x.senderLast4||"-")}</b>
-
-<br>
-যে নম্বরে পাঠিয়েছে:
-${esc(x.receiverNumber||"-")}
-
-<br>
-পেমেন্ট যাচাই:
-${esc(x.paymentStatus||"-")}
-
-<br>
+<b>📦 ${esc(x.offer)}</b><br>
+অর্ডার আইডি: ${esc(d.id)}<br>
+কাস্টমারের নম্বর: ${esc(x.phone)}<br>
+অপারেটর: ${esc(x.operator)}<br>
+অফারের মূল্য: ৳${money(x.price)}<hr>
+<b>💳 পেমেন্ট তথ্য</b><br>
+মাধ্যম: ${esc(x.paymentMethod||"পুরোনো অর্ডার")}<br>
+পেমেন্ট নম্বরের শেষ ৪ সংখ্যা: <b>${esc(x.senderLast4||"-")}</b><br>
+যে নম্বরে পাঠিয়েছে: ${esc(x.receiverNumber||"-")}<br>
+পেমেন্ট যাচাই: ${esc(x.paymentStatus||"-")}<br>
 অর্ডারের অবস্থা:
-
-<span class="tag ${statusClass(x.status)}">
-${esc(statusLabel(x.status))}
-</span>
-
-<br><br>
-
-<button class="orange" onclick="setOrderStatus('${d.id}','Processing')">
-⏳ প্রসেসিং
-</button>
-
-<button onclick="setOrderStatus('${d.id}','Successful')">
-✅ টাকা যাচাই করে MB পাঠানো হয়েছে
-</button>
-
-<button class="red" onclick="setOrderStatus('${d.id}','Cancelled')">
-❌ বাতিল
-</button>
-
-<button class="red" onclick="deleteOrder('${d.id}')">
-🗑️ স্থায়ীভাবে ডিলিট
-</button>
-
-</div>
-
-`;
-
+<span class="tag ${statusClass(x.status)}">${esc(statusLabel(x.status))}</span><br><br>
+<button class="orange" onclick="setOrderStatus('${d.id}','Processing')">⏳ প্রসেসিং</button>
+<button onclick="setOrderStatus('${d.id}','Successful')">✅ টাকা যাচাই করে MB পাঠানো হয়েছে</button>
+<button class="red" onclick="setOrderStatus('${d.id}','Cancelled')">❌ বাতিল</button>
+<button class="red" onclick="deleteOrder('${d.id}')">🗑️ স্থায়ীভাবে ডিলিট</button>
+</div>`;
 }).join("")||"কোনো অর্ডার নেই।";
-
 });
-
 }
 
-/* ADMIN APPROVE BALANCE */
+/* ADMIN APPROVE BALANCE — FIXED */
 
 window.approveBalance=async id=>{
-
-if(!isAdmin||!adminUnlocked)return;
+if(!isAdmin||!adminUnlocked){alert("অ্যাডমিন অনুমতি প্রয়োজন।");return;}
 
 const amount=Number($("approveAmount_"+id).value);
-
 if(!Number.isFinite(amount)||amount<=0||amount>100000){
-
-alert("সঠিক ব্যালেন্সের পরিমাণ লিখুন।");
-return;
-
+alert("সঠিক ব্যালেন্সের পরিমাণ লিখুন।");return;
 }
-
-if(!confirm("৳"+money(amount)+" ব্যালেন্স কাস্টমারের অ্যাকাউন্টে যোগ করবেন?"))return;
+if(!confirm("৳"+money(amount)+" কাস্টমারের অ্যাকাউন্টে যোগ করবেন?"))return;
 
 try{
-
 await runTransaction(db,async transaction=>{
-
 const requestRef=doc(db,"balanceRequests",id);
 const requestSnap=await transaction.get(requestRef);
-
-if(!requestSnap.exists()){
-
-throw new Error("রিকোয়েস্ট পাওয়া যায়নি।");
-
-}
+if(!requestSnap.exists())throw new Error("রিকোয়েস্ট পাওয়া যায়নি।");
 
 const request=requestSnap.data();
-
-if(request.status!=="Pending"){
-
-throw new Error("এই রিকোয়েস্ট ইতিমধ্যে প্রক্রিয়া করা হয়েছে।");
-
-}
+if(request.status!=="Pending")throw new Error("এই রিকোয়েস্ট ইতিমধ্যে প্রক্রিয়া করা হয়েছে।");
 
 const userRef=doc(db,"users",request.sessionId);
 const userSnap=await transaction.get(userRef);
 
-if(!userSnap.exists()){
-
-throw new Error("কাস্টমারের অ্যাকাউন্ট পাওয়া যায়নি।");
-
+if(userSnap.exists()){
+const oldBalance=Number(userSnap.data().balance||0);
+transaction.update(userRef,{
+balance:oldBalance+amount,
+name:request.customerName||userSnap.data().name||"",
+email:request.customerEmail||userSnap.data().email||"",
+updatedAt:serverTimestamp()
+});
+}else{
+transaction.set(userRef,{
+name:request.customerName||"",
+email:request.customerEmail||"",
+balance:amount,
+createdAt:serverTimestamp(),
+updatedAt:serverTimestamp()
+});
 }
 
-const oldBalance=Number(userSnap.data().balance||0);
-const newBalance=oldBalance+amount;
-
-// শুধু অ্যাডমিন কাস্টমারের ব্যালেন্স পরিবর্তন করতে পারবে
-transaction.update(userRef,{
-balance:newBalance
-});
-
-// রিকোয়েস্ট সফল হিসেবে চিহ্নিত হবে
 transaction.update(requestRef,{
-
 status:"Successful",
 approvedAmount:amount,
-approvedAt:serverTimestamp()
-
+approvedAt:serverTimestamp(),
+verifiedBy:auth.currentUser.email
+});
 });
 
-});
-
-alert("কাস্টমারের ব্যালেন্স সফলভাবে যোগ হয়েছে।");
-
+alert("✅ কাস্টমারের ব্যালেন্স সফলভাবে যোগ হয়েছে।");
 }catch(e){
-
 console.error(e);
-alert("ব্যালেন্স যোগ করা যায়নি: "+e.message);
-
+alert("ব্যালেন্স যোগ করা যায়নি: "+e.message);
 }
-
 };
 
 /* ADMIN REJECT BALANCE */
 
 window.rejectBalance=async id=>{
-
 if(!isAdmin||!adminUnlocked)return;
-
 if(!confirm("এই ব্যালেন্স রিকোয়েস্ট বাতিল করবেন?"))return;
-
 try{
-
 await runTransaction(db,async transaction=>{
-
 const ref=doc(db,"balanceRequests",id);
 const snap=await transaction.get(ref);
-
-if(!snap.exists()){
-
-throw new Error("রিকোয়েস্ট পাওয়া যায়নি।");
-
-}
-
-if(snap.data().status!=="Pending"){
-
-throw new Error("রিকোয়েস্ট ইতিমধ্যে প্রক্রিয়া করা হয়েছে।");
-
-}
-
-transaction.update(ref,{
-
-status:"Cancelled",
-rejectedAt:serverTimestamp()
-
+if(!snap.exists())throw new Error("রিকোয়েস্ট পাওয়া যায়নি।");
+if(snap.data().status!=="Pending")throw new Error("রিকোয়েস্ট ইতিমধ্যে প্রক্রিয়া করা হয়েছে।");
+transaction.update(ref,{status:"Cancelled",rejectedAt:serverTimestamp()});
 });
-
-});
-
 alert("রিকোয়েস্ট বাতিল হয়েছে।");
-
-}catch(e){
-
-alert("রিকোয়েস্ট বাতিল করা যায়নি: "+e.message);
-
-}
-
+}catch(e){alert("রিকোয়েস্ট বাতিল করা যায়নি: "+e.message);}
 };
 
 /* REPLY MESSAGE */
 
 window.replyMessage=async id=>{
-
 if(!isAdmin||!adminUnlocked)return;
-
 const reply=$("reply_"+id).value.trim();
-
 if(!reply)return alert("উত্তর লিখুন।");
-
 try{
-
-await updateDoc(doc(db,"messages",id),{
-
-reply,
-status:"উত্তর দেওয়া হয়েছে",
-repliedAt:serverTimestamp()
-
-});
-
+await updateDoc(doc(db,"messages",id),{reply,status:"উত্তর দেওয়া হয়েছে",repliedAt:serverTimestamp()});
 alert("উত্তর পাঠানো হয়েছে।");
-
-}catch(e){
-
-alert(e.message);
-
-}
-
+}catch(e){alert(e.message);}
 };
 
 /* ORDER STATUS */
 
 window.setOrderStatus=async(id,status)=>{
-
 if(!isAdmin||!adminUnlocked)return;
-
-if(status==="Successful"&&
-!confirm("পেমেন্টের টাকা যাচাই করে MB পাঠানো হয়েছে কি?"))return;
-
-if(status==="Cancelled"&&
-!confirm("এই অর্ডার বাতিল করবেন?"))return;
-
+if(status==="Successful"&&!confirm("পেমেন্টের টাকা যাচাই করে MB পাঠানো হয়েছে কি?"))return;
+if(status==="Cancelled"&&!confirm("এই অর্ডার বাতিল করবেন?"))return;
 try{
-
-const changes={
-status,
-updatedAt:serverTimestamp()
-};
-
-if(status==="Successful"){
-
-changes.paymentStatus="Verified";
-changes.completedAt=serverTimestamp();
-
-}
-
-if(status==="Cancelled"){
-
-changes.cancelledAt=serverTimestamp();
-
-}
-
+const changes={status,updatedAt:serverTimestamp()};
+if(status==="Successful"){changes.paymentStatus="Verified";changes.completedAt=serverTimestamp();}
+if(status==="Cancelled")changes.cancelledAt=serverTimestamp();
 await updateDoc(doc(db,"orders",id),changes);
-
 alert("অর্ডারের অবস্থা আপডেট হয়েছে।");
-
-}catch(e){
-
-alert(e.message);
-
-}
-
+}catch(e){alert(e.message);}
 };
 
 /* DELETE ORDER */
 
 window.deleteOrder=async id=>{
-
 if(!isAdmin||!adminUnlocked)return;
-
-const confirmed=confirm(
-"সতর্কতা!\n\nএই অর্ডারটি স্থায়ীভাবে ডিলিট করবেন?\nডিলিট করলে এটি আর ফেরত আনা যাবে না।"
-);
-
-if(!confirmed)return;
-
+if(!confirm("সতর্কতা!\n\nএই অর্ডারটি স্থায়ীভাবে ডিলিট করবেন?\nডিলিট করলে এটি আর ফেরত আনা যাবে না।"))return;
 try{
-
 await deleteDoc(doc(db,"orders",id));
-
 alert("অর্ডারটি স্থায়ীভাবে ডিলিট হয়েছে।");
-
-}catch(e){
-
-alert("অর্ডার ডিলিট করা যায়নি: "+e.message);
-
-}
-
+}catch(e){alert("অর্ডার ডিলিট করা যায়নি: "+e.message);}
 };
 
 /* ADD OFFER */
 
 window.addOffer=async()=>{
-
 if(!isAdmin||!adminUnlocked)return;
-
 const name=$("newOfferName").value.trim();
 const price=Number($("newOfferPrice").value);
 const validity=$("newOfferValidity").value.trim();
 const operator=$("newOperator").value;
-
-if(!allowedOperators.includes(operator)){
-
-alert("সঠিক অপারেটর নির্বাচন করুন।");
-return;
-
-}
-
-if(!name||price<=0||!validity){
-
-alert("সব তথ্য পূরণ করুন।");
-return;
-
-}
-
+if(!allowedOperators.includes(operator)){alert("সঠিক অপারেটর নির্বাচন করুন।");return;}
+if(!name||price<=0||!validity){alert("সব তথ্য পূরণ করুন।");return;}
 try{
-
-await addDoc(collection(db,"offers"),{
-
-name,
-price,
-validity,
-operator,
-active:true,
-createdAt:serverTimestamp()
-
-});
-
-$("newOfferName").value="";
-$("newOfferPrice").value="";
-$("newOfferValidity").value="";
-
+await addDoc(collection(db,"offers"),{name,price,validity,operator,active:true,createdAt:serverTimestamp()});
+$("newOfferName").value="";$("newOfferPrice").value="";$("newOfferValidity").value="";
 alert("অফার যোগ হয়েছে।");
-
-}catch(e){
-
-alert(e.message);
-
-}
-
+}catch(e){alert(e.message);}
 };
 
 /* ADMIN OFFER LIST */
 
 function renderAdminOffers(){
-
 if(!isAdmin||!adminUnlocked)return;
-
-const adminOffers=offers.filter(o=>
-allowedOperators.includes(o.operator)
-);
-
+const adminOffers=offers.filter(o=>allowedOperators.includes(o.operator));
 $("adminOfferList").innerHTML=adminOffers.map(o=>`
-
 <div class="entry">
-
-<b>${esc(o.name)}</b> · ${esc(o.operator)} · ৳${money(o.price)}
-
-<br>
-মেয়াদ: ${esc(o.validity)}
-
-<br>
-
-<span class="tag ${o.active===false?"cancel":"success"}">
-${o.active===false?"বাতিল / বন্ধ":"চালু আছে"}
-</span>
-
-<br><br>
-
-<button class="orange" onclick="editOffer('${o.id}')">
-✏️ এডিট করুন
-</button>
-
-${o.active===false
-?`<button onclick="restoreOffer('${o.id}')">♻️ আবার চালু করুন</button>`
-:`<button class="red" onclick="removeOffer('${o.id}')">❌ অফার বাতিল করুন</button>`
-}
-
-</div>
-
-`).join("")||"কোনো অফার নেই।";
-
+<b>${esc(o.name)}</b> · ${esc(o.operator)} · ৳${money(o.price)}<br>
+মেয়াদ: ${esc(o.validity)}<br>
+<span class="tag ${o.active===false?"cancel":"success"}">${o.active===false?"বাতিল / বন্ধ":"চালু আছে"}</span><br><br>
+<button class="orange" onclick="editOffer('${o.id}')">✏️ এডিট করুন</button>
+${o.active===false?`<button onclick="restoreOffer('${o.id}')">♻️ আবার চালু করুন</button>`:`<button class="red" onclick="removeOffer('${o.id}')">❌ অফার বাতিল করুন</button>`}
+</div>`).join("")||"কোনো অফার নেই।";
 }
 
 /* EDIT OFFER */
 
 window.editOffer=async id=>{
-
 if(!isAdmin||!adminUnlocked)return;
-
-const o=offers.find(x=>x.id===id);
-
-if(!o)return;
-
-const name=prompt("অফারের নতুন নাম লিখুন:",o.name);
-if(name===null)return;
-
-const price=prompt("অফারের নতুন মূল্য লিখুন:",o.price);
-if(price===null)return;
-
-const validity=prompt("অফারের নতুন মেয়াদ লিখুন:",o.validity);
-if(validity===null)return;
-
-const operator=prompt(
-"অপারেটর লিখুন: GP, Banglalink, Robi, Airtel",
-o.operator
-);
-
-if(operator===null)return;
-
-if(
-!name.trim()||
-!Number.isFinite(Number(price))||
-Number(price)<=0||
-!validity.trim()||
-!allowedOperators.includes(operator.trim())
-){
-
-alert("সঠিক তথ্য দিন।");
-return;
-
+const o=offers.find(x=>x.id===id);if(!o)return;
+const name=prompt("অফারের নতুন নাম লিখুন:",o.name);if(name===null)return;
+const price=prompt("অফারের নতুন মূল্য লিখুন:",o.price);if(price===null)return;
+const validity=prompt("অফারের নতুন মেয়াদ লিখুন:",o.validity);if(validity===null)return;
+const operator=prompt("অপারেটর লিখুন: GP, Banglalink, Robi, Airtel",o.operator);if(operator===null)return;
+if(!name.trim()||!Number.isFinite(Number(price))||Number(price)<=0||!validity.trim()||!allowedOperators.includes(operator.trim())){
+alert("সঠিক তথ্য দিন।");return;
 }
-
 try{
-
 await updateDoc(doc(db,"offers",id),{
-
-name:name.trim(),
-price:Number(price),
-validity:validity.trim(),
-operator:operator.trim(),
-updatedAt:serverTimestamp()
-
+name:name.trim(),price:Number(price),validity:validity.trim(),
+operator:operator.trim(),updatedAt:serverTimestamp()
 });
-
 alert("অফার সফলভাবে এডিট হয়েছে।");
-
-}catch(e){
-
-alert("এডিট করা যায়নি: "+e.message);
-
-}
-
+}catch(e){alert("এডিট করা যায়নি: "+e.message);}
 };
 
 /* REMOVE OFFER */
 
 window.removeOffer=async id=>{
-
-if(!isAdmin||!adminUnlocked||
-!confirm("এই অফারটি গ্রাহকদের তালিকা থেকে বন্ধ করবেন?"))return;
-
+if(!isAdmin||!adminUnlocked||!confirm("এই অফারটি গ্রাহকদের তালিকা থেকে বন্ধ করবেন?"))return;
 try{
-
-await updateDoc(doc(db,"offers",id),{
-
-active:false,
-updatedAt:serverTimestamp()
-
-});
-
+await updateDoc(doc(db,"offers",id),{active:false,updatedAt:serverTimestamp()});
 alert("অফারটি বাতিল করা হয়েছে।");
-
-}catch(e){
-
-alert("অফার বন্ধ করা যায়নি: "+e.message);
-
-}
-
+}catch(e){alert("অফার বন্ধ করা যায়নি: "+e.message);}
 };
 
 /* RESTORE OFFER */
 
 window.restoreOffer=async id=>{
-
-if(!isAdmin||!adminUnlocked||
-!confirm("অফারটি আবার চালু করবেন?"))return;
-
+if(!isAdmin||!adminUnlocked||!confirm("অফারটি আবার চালু করবেন?"))return;
 try{
-
-await updateDoc(doc(db,"offers",id),{
-
-active:true,
-updatedAt:serverTimestamp()
-
-});
-
+await updateDoc(doc(db,"offers",id),{active:true,updatedAt:serverTimestamp()});
 alert("অফারটি আবার চালু হয়েছে।");
-
-}catch(e){
-
-alert("অফার চালু করা যায়নি: "+e.message);
-
-}
-
+}catch(e){alert("অফার চালু করা যায়নি: "+e.message);}
 };
 
 /* NOTICE */
 
 window.saveNotice=async()=>{
-
 if(!isAdmin||!adminUnlocked)return;
-
 const text=$("newNotice").value.trim();
-
 if(!text)return alert("নোটিশ লিখুন।");
-
 try{
-
-await setDoc(doc(db,"settings","notice"),{
-
-text,
-updatedAt:serverTimestamp()
-
-});
-
+await setDoc(doc(db,"settings","notice"),{text,updatedAt:serverTimestamp()});
 alert("নোটিশ প্রকাশ হয়েছে।");
-
-}catch(e){
-
-alert(e.message);
-
-}
-
+}catch(e){alert(e.message);}
 };
 
 /* SERVICE WORKER */
 
 if("serviceWorker" in navigator){
-
 window.addEventListener("load",()=>{
-
 navigator.serviceWorker.register("./service-worker.js")
 .catch(error=>console.error("Service Worker registration failed:",error));
-
 });
-
 }
 
 /* INSTALL APP */
 
 let deferredPrompt=null;
-
 const installBtn=document.getElementById("installBtn");
 
 window.addEventListener("beforeinstallprompt",event=>{
-
-event.preventDefault();
-deferredPrompt=event;
-
-if(installBtn){
-installBtn.style.display="inline-block";
-}
-
+event.preventDefault();deferredPrompt=event;
+if(installBtn)installBtn.style.display="inline-block";
 });
 
 if(installBtn){
-
 installBtn.addEventListener("click",async()=>{
-
 if(!deferredPrompt)return;
-
 deferredPrompt.prompt();
-
 await deferredPrompt.userChoice;
-
 deferredPrompt=null;
 installBtn.style.display="none";
-
 });
-
 }
 
 window.addEventListener("appinstalled",()=>{
-
-if(installBtn){
-installBtn.style.display="none";
-}
-
+if(installBtn)installBtn.style.display="none";
 });
 
 /* WELCOME SPLASH */
 
 const showWelcomeSplash=()=>{
-
 setTimeout(()=>{
-
 const splash=document.getElementById("welcomeSplash");
-
-if(splash){
-
-splash.classList.add("hide");
-
-setTimeout(()=>splash.remove(),850);
-
-}
-
+if(splash){splash.classList.add("hide");setTimeout(()=>splash.remove(),850);}
 },3000);
-
 };
 
-if(document.readyState==="complete"){
-
-showWelcomeSplash();
-
-}else{
-
-window.addEventListener("load",showWelcomeSplash,{once:true});
-
-}
+if(document.readyState==="complete")showWelcomeSplash();
+else window.addEventListener("load",showWelcomeSplash,{once:true});
 
 </script>
 </body>
