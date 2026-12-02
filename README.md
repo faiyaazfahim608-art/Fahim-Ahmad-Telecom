@@ -130,8 +130,6 @@ font-weight:750;
 color:#173629
 }
 
-/* RUNNING NOTICE */
-
 .notice-box{
 width:100%;
 overflow:hidden;
@@ -287,15 +285,6 @@ background:linear-gradient(115deg,#bd0029,#ed315d 65%,#9b3450)
 background:linear-gradient(115deg,#5722a7,#9b55e9 65%,#673b9d)
 }
 
-.offer.entry{
-background:white;
-color:var(--ink);
-box-shadow:none;
-border-radius:0;
-border-bottom:1px solid #edf2ee;
-min-height:auto
-}
-
 .tag{
 display:inline-block;
 padding:3px 9px;
@@ -309,6 +298,15 @@ font-weight:700
 .tag.processing{background:#fff3d8;color:#996000}
 .tag.success{background:#e2f7e9;color:#087b4e}
 .tag.cancel{background:#fde8e8;color:#b42323}
+
+.entry{
+padding:13px;
+border:1px solid var(--line);
+border-radius:12px;
+margin:10px 0;
+line-height:1.8;
+overflow-wrap:anywhere
+}
 
 nav{
 position:fixed;
@@ -601,7 +599,6 @@ to{opacity:1;transform:translateY(0) scale(1)}
 from{opacity:.5;transform:scale(.85) rotate(0deg)}
 to{opacity:1;transform:scale(1.15) rotate(25deg)}
 }
-
 </style>
 </head>
 
@@ -642,8 +639,6 @@ to{opacity:1;transform:scale(1.15) rotate(25deg)}
 <div class="notice-box">
 <div id="notice" class="notice-text">FN Telecom-এ আপনাকে স্বাগতম।</div>
 </div>
-
-<!-- ADD BALANCE BUTTON: MOBILE NUMBER এর ওপরে -->
 
 <div class="add-balance-banner">
 <div>💰 Add Balance</div>
@@ -971,6 +966,7 @@ query,
 orderBy,
 onSnapshot,
 doc,
+getDoc,
 setDoc,
 updateDoc,
 deleteDoc,
@@ -1086,15 +1082,31 @@ try{
 const result=await signInWithPopup(auth,googleProvider);
 const user=result.user;
 
-await setDoc(doc(db,"users",user.uid),{
+const userRef=doc(db,"users",user.uid);
+const userSnap=await getDoc(userRef);
 
+if(userSnap.exists()){
+
+// আগের ব্যালেন্স অপরিবর্তিত থাকবে
+await updateDoc(userRef,{
+name:user.displayName||"",
+email:user.email||"",
+photoURL:user.photoURL||"",
+lastLogin:serverTimestamp()
+});
+
+}else{
+
+// নতুন অ্যাকাউন্ট হলে একবারই শূন্য ব্যালেন্স তৈরি হবে
+await setDoc(userRef,{
 name:user.displayName||"",
 email:user.email||"",
 photoURL:user.photoURL||"",
 balance:0,
 lastLogin:serverTimestamp()
+});
 
-},{merge:true});
+}
 
 message.innerText="লগইন সফল হয়েছে।";
 
@@ -1398,7 +1410,6 @@ const operator=o.operator;
 if(!allowedOperators.includes(operator))return "";
 
 const logo=operatorLogos[operator]||"";
-
 const type=getOfferType(o.name);
 
 return `
@@ -1472,7 +1483,6 @@ $("homeOffers").innerHTML=popular.length
 window.placeOrder=id=>{
 
 const o=offers.find(x=>x.id===id&&x.active!==false);
-
 const phone=$("mobile").value.trim();
 
 if(!o||!allowedOperators.includes(o.operator)){
@@ -1530,7 +1540,6 @@ document.querySelectorAll(".pay-option")[index]
 .classList.add("selected");
 
 $("receiverNumber").innerText=paymentNumbers[method];
-
 $("paymentAmount").innerText="৳"+money(pendingOffer.price);
 
 $("paymentDetails").classList.remove("hidden");
@@ -1626,7 +1635,6 @@ document.querySelectorAll(".balance-method")
 el.classList.add("selected");
 
 $("balanceReceiver").innerText=paymentNumbers[method];
-
 $("balancePaymentDetails").classList.remove("hidden");
 
 };
@@ -1664,7 +1672,6 @@ return;
 }
 
 const amount=Number($("balanceAmount").value);
-
 const last4=$("balanceSenderLast4").value.trim();
 
 if(!Number.isFinite(amount)||amount<1||amount>100000){
@@ -1897,6 +1904,7 @@ type="number"
 min="0.01"
 step="0.01"
 max="100000"
+value="${Number(x.amount||0)}"
 placeholder="ব্যালেন্সের পরিমাণ লিখুন">
 
 <button onclick="approveBalance('${x.id}')">
@@ -2059,7 +2067,6 @@ try{
 await runTransaction(db,async transaction=>{
 
 const requestRef=doc(db,"balanceRequests",id);
-
 const requestSnap=await transaction.get(requestRef);
 
 if(!requestSnap.exists()){
@@ -2077,20 +2084,23 @@ throw new Error("এই রিকোয়েস্ট ইতিমধ্যে 
 }
 
 const userRef=doc(db,"users",request.sessionId);
-
 const userSnap=await transaction.get(userRef);
 
-const oldBalance=userSnap.exists()
-?Number(userSnap.data().balance||0):0;
+if(!userSnap.exists()){
 
+throw new Error("কাস্টমারের অ্যাকাউন্ট পাওয়া যায়নি।");
+
+}
+
+const oldBalance=Number(userSnap.data().balance||0);
 const newBalance=oldBalance+amount;
 
-transaction.set(userRef,{
-
+// শুধু অ্যাডমিন কাস্টমারের ব্যালেন্স পরিবর্তন করতে পারবে
+transaction.update(userRef,{
 balance:newBalance
+});
 
-},{merge:true});
-
+// রিকোয়েস্ট সফল হিসেবে চিহ্নিত হবে
 transaction.update(requestRef,{
 
 status:"Successful",
@@ -2125,7 +2135,6 @@ try{
 await runTransaction(db,async transaction=>{
 
 const ref=doc(db,"balanceRequests",id);
-
 const snap=await transaction.get(ref);
 
 if(!snap.exists()){
@@ -2517,13 +2526,10 @@ const installBtn=document.getElementById("installBtn");
 window.addEventListener("beforeinstallprompt",event=>{
 
 event.preventDefault();
-
 deferredPrompt=event;
 
 if(installBtn){
-
 installBtn.style.display="inline-block";
-
 }
 
 });
@@ -2539,7 +2545,6 @@ deferredPrompt.prompt();
 await deferredPrompt.userChoice;
 
 deferredPrompt=null;
-
 installBtn.style.display="none";
 
 });
@@ -2549,9 +2554,7 @@ installBtn.style.display="none";
 window.addEventListener("appinstalled",()=>{
 
 if(installBtn){
-
 installBtn.style.display="none";
-
 }
 
 });
