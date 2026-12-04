@@ -1,14 +1,11 @@
-<!DOCTYPE html>
-<html lang="bn">
+<!DOCTYPE html><html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#087b4e">
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icon-192.png">
-<title>FN Telecom</title>
-
-<style>
+<title>FN Telecom</title><style>
 :root{
 --g:#087b4e;
 --d:#063d2b;
@@ -518,12 +515,7 @@ to{opacity:1;transform:translateY(0) scale(1)}
 from{opacity:.5;transform:scale(.85) rotate(0deg)}
 to{opacity:1;transform:scale(1.15) rotate(25deg)}
 }
-</style>
-</head>
-
-<body>
-
-<div id="welcomeSplash">
+</style></head><body><div id="welcomeSplash">
 <div class="welcomeContent">
 <div class="welcomeLine" dir="rtl">السَّلَامُ عَلَيْكُمْ</div>
 <div class="welcomeDivider"></div>
@@ -531,227 +523,110 @@ to{opacity:1;transform:scale(1.15) rotate(25deg)}
 <div class="welcomeLine" dir="rtl">مَرْحَبًا</div>
 <div class="welcomeSub">WELCOME TO FN TELECOM</div>
 </div>
-</div>
-
-<header>
+</div><header>
 <h1>🟢 FN Telecom</h1>
 <p>আপনার বিশ্বস্ত টেলিকম সেবা</p>
 <button id="installBtn" type="button">📲 অ্যাপ ইনস্টল করুন</button>
-</header>
-
-<section id="authScreen" class="hidden">
+</header><section id="authScreen" class="hidden">
 <div class="card">
 <h2>🔐 FN Telecom অ্যাকাউন্ট</h2>
 <p class="hint">Google অ্যাকাউন্ট দিয়ে লগইন অথবা নতুন অ্যাকাউন্ট তৈরি করুন।</p>
 <button id="googleLoginBtn" class="google-btn" onclick="googleLogin()">🌐 Google দিয়ে লগইন / রেজিস্ট্রেশন</button>
 <p id="authMessage" class="hint"></p>
 </div>
-</section>
-
-<div id="appShell" class="hidden">
-<main>
-
-<section id="home" class="page active">
-
-<div class="notice-box">
+</section><div id="appShell" class="hidden">
+<main><section id="home" class="page active"><div class="notice-box">
 <div id="notice" class="notice-text">FN Telecom-এ আপনাকে স্বাগতম।</div>
-</div>
-
-<div class="card">
+</div><div class="card">
 <h2>📱 মোবাইল নম্বর</h2>
-<input id="mobile" type="tel" maxlength="11" placeholder="01XXXXXXXXX">
-
-<h2 style="margin-top:13px">📡 অপারেটর নির্বাচন</h2>
-
-<div class="grid">
-
-<div class="operator" onclick="pickOperator('GP')">
+<input id="mobile" type="tel" maxlength="11" placeholder="01XXXXXXXXX"><h2 style="margin-top:13px">📡 অপারেটর নির্বাচন</h2><div class="grid"><div class="operator" onclick="pickOperator('GP')">
 <img class="operator-logo" src="./operator-logos/gp.svg" alt="Grameenphone">
 <span class="operator-name">গ্রামীণফোন</span>
-</div>
-
-<div class="operator" onclick="pickOperator('Banglalink')">
+</div><div class="operator" onclick="pickOperator('Banglalink')">
 <img class="operator-logo" src="./operator-logos/banglalink.svg" alt="Banglalink">
 <span class="operator-name">বাংলালিংক</span>
-</div>
-
-<div class="operator" onclick="pickOperator('Robi')">
+</div><div class="operator" onclick="pickOperator('Robi')">
 <img class="operator-logo" src="./operator-logos/robi.svg" alt="Robi">
 <span class="operator-name">রবি</span>
-</div>
-
-<div class="operator" onclick="pickOperator('Airtel')">
+</div><div class="operator" onclick="pickOperator('Airtel')">
 <img class="operator-logo" src="./operator-logos/airtel.svg" alt="Airtel">
 <span class="operator-name">এয়ারটেল</span>
-</div>
-
-</div>
-</div>
-
-<div class="card">
+</div></div>
+</div><div class="card">
 <h2>🔥 জনপ্রিয় অফার</h2>
 <div id="homeOffers">অফার লোড হচ্ছে...</div>
-</div>
-
-</section>
-
-<section id="offers" class="page">
+</div></section><section id="offers" class="page">
 <div class="card">
-<h2>📦 সকল অফার</h2>
-
-<select id="filter" onchange="renderOffers()">
+<h2>📦 সকল অফার</h2><select id="filter" onchange="renderOffers()">
 <option value="all">সকল অপারেটর</option>
 <option value="GP">GP</option>
 <option value="Banglalink">Banglalink</option>
 <option value="Robi">Robi</option>
 <option value="Airtel">Airtel</option>
-</select>
-
-<div id="offerList"></div>
+</select><div id="offerList"></div>
 </div>
-</section>
-
-<section id="orders" class="page">
-
-<div class="card">
+</section><section id="orders" class="page"><div class="card">
 <h2>📋 আমার অর্ডার ও পেমেন্টের অবস্থা</h2>
 <div id="orderStatus">অর্ডার লোড হচ্ছে...</div>
-</div>
-
-<div id="paymentPanel" class="card hidden">
-
-<h2>💳 পেমেন্ট মাধ্যম নির্বাচন করুন</h2>
-<div id="selectedOfferInfo"></div>
-
-<div class="payment-grid">
-
-<div class="pay-option" onclick="selectPayment('bKash')">
+</div><div id="paymentPanel" class="card hidden"><h2>💳 পেমেন্ট মাধ্যম নির্বাচন করুন</h2>
+<div id="selectedOfferInfo"></div><div class="payment-grid"><div class="pay-option" onclick="selectPayment('bKash')">
 <div class="pay-logo bkash">bKash</div>বিকাশ
-</div>
-
-<div class="pay-option" onclick="selectPayment('Nagad')">
+</div><div class="pay-option" onclick="selectPayment('Nagad')">
 <div class="pay-logo nagad">Nagad</div>নগদ
-</div>
-
-<div class="pay-option" onclick="selectPayment('Rocket')">
+</div><div class="pay-option" onclick="selectPayment('Rocket')">
 <div class="pay-logo rocket">Rocket</div>রকেট
-</div>
-
-</div>
-
-<div id="paymentDetails" class="hidden">
-
-<div class="receiver">
+</div></div><div id="paymentDetails" class="hidden"><div class="receiver">
 <div>Send Money করুন এই নম্বরে:</div>
 <strong id="receiverNumber"></strong>
 <button class="copy-btn secondary" onclick="copyReceiver()">নম্বর কপি</button>
 <br>পেমেন্টের পরিমাণ: <strong id="paymentAmount"></strong>
-</div>
-
-<div class="payment-note">
+</div><div class="payment-note">
 ⚠️ অনুগ্রহ করে নির্বাচিত মাধ্যমে উপরের নম্বরে ঠিক পরিমাণ টাকা Send Money করুন। তারপর নিচের তথ্য পূরণ করুন।
-</div>
-
-<input id="senderLast4" type="text" inputmode="numeric" maxlength="4" placeholder="টাকা পাঠানো নম্বরের শেষ ৪ সংখ্যা">
-
-<button id="submitPayment" onclick="submitPayment()" style="width:100%">
+</div><input id="senderLast4" type="text" inputmode="numeric" maxlength="4" placeholder="টাকা পাঠানো নম্বরের শেষ ৪ সংখ্যা"><button id="submitPayment" onclick="submitPayment()" style="width:100%">
 পেমেন্ট তথ্য জমা দিন
-</button>
-
+</button></div>
 </div>
-</div>
-</section>
+</section><section id="contact" class="page"><div class="card">
+<h2>✉️ FN Telecom-এ মেসেজ পাঠান</h2><input id="customerName" placeholder="আপনার নাম">
+<input id="customerPhone" type="tel" maxlength="11" placeholder="আপনার মোবাইল নম্বর"><textarea id="customerMessage" maxlength="2000" placeholder="আপনার মেসেজ লিখুন..."></textarea><button onclick="sendCustomerMessage()">মেসেজ পাঠান</button>
 
-<section id="contact" class="page">
-
-<div class="card">
-<h2>✉️ FN Telecom-এ মেসেজ পাঠান</h2>
-
-<input id="customerName" placeholder="আপনার নাম">
-<input id="customerPhone" type="tel" maxlength="11" placeholder="আপনার মোবাইল নম্বর">
-
-<textarea id="customerMessage" maxlength="2000" placeholder="আপনার মেসেজ লিখুন..."></textarea>
-
-<button onclick="sendCustomerMessage()">মেসেজ পাঠান</button>
 <div id="sendStatus" class="hint"></div>
-</div>
-
-<div class="card">
+</div><div class="card">
 <h2>💬 অ্যাডমিনের উত্তর</h2>
 <div id="myReplies">আপনার পাঠানো মেসেজের উত্তর এখানে দেখা যাবে।</div>
-</div>
-
-</section>
-
-<section id="admin" class="page">
-
-<div class="card">
-<h2>🔐 অ্যাডমিন প্যানেল</h2>
-
-<div id="adminGate">
+</div></section><section id="admin" class="page"><div class="card">
+<h2>🔐 অ্যাডমিন প্যানেল</h2><div id="adminGate">
 <p class="hint">অ্যাডমিন PIN দিন।</p>
 <input id="adminPin" type="password" placeholder="Admin PIN">
 <button onclick="unlockAdmin()">প্রবেশ করুন</button>
 <p id="pinError" class="hint"></p>
-</div>
-
-<div id="adminArea" class="hidden">
-
-<h2>📩 কাস্টমার মেসেজ</h2>
-<div id="adminMessages">লোড হচ্ছে...</div>
-
-<hr>
-
-<h2>💳 পেমেন্টসহ কাস্টমার অর্ডার</h2>
-<div id="adminOrders">লোড হচ্ছে...</div>
-
-<hr>
-
-<h2>➕ নতুন অফার যোগ করুন</h2>
-
-<select id="newOperator">
+</div><div id="adminArea" class="hidden"><h2>📩 কাস্টমার মেসেজ</h2>
+<div id="adminMessages">লোড হচ্ছে...</div><hr><h2>💳 পেমেন্টসহ কাস্টমার অর্ডার</h2>
+<div id="adminOrders">লোড হচ্ছে...</div><hr><h2>➕ নতুন অফার যোগ করুন</h2><select id="newOperator">
 <option value="GP">GP</option>
 <option value="Banglalink">Banglalink</option>
 <option value="Robi">Robi</option>
 <option value="Airtel">Airtel</option>
-</select>
-
-<input id="newOfferName" placeholder="অফারের নাম">
-
-<label class="hint">মূল প্রাইস (টাকা)</label>
+</select><input id="newOfferName" placeholder="অফারের নাম"><label class="hint">মূল প্রাইস (টাকা)</label>
 <input id="newOfferOriginalPrice" type="number" min="1" placeholder="যেমন: 500">
 
 <label class="hint">অফার প্রাইস (টাকা)</label>
 <input id="newOfferPrice" type="number" min="1" placeholder="যেমন: 399">
 
-<input id="newOfferValidity" placeholder="মেয়াদ">
-
-<button onclick="addOffer()">অফার যোগ করুন</button>
+<input id="newOfferValidity" placeholder="মেয়াদ"><button onclick="addOffer()">অফার যোগ করুন</button>
 
 <h2 style="margin-top:18px">📦 অফার পরিচালনা</h2>
-<div id="adminOfferList"></div>
-
-<h2 style="margin-top:18px">📢 নোটিশ পরিবর্তন</h2>
+<div id="adminOfferList"></div><h2 style="margin-top:18px">📢 নোটিশ পরিবর্তন</h2>
 <input id="newNotice" placeholder="নতুন নোটিশ">
-<button onclick="saveNotice()">নোটিশ প্রকাশ</button>
-
+<button onclick="saveNotice()">নোটিশ প্রকাশ</button></div>
 </div>
-</div>
-</section>
-
-</main>
-
-<nav>
+</section></main><nav>
 <button onclick="showPage('home')">🏠<br>হোম</button>
 <button onclick="showPage('offers')">📦<br>অফার</button>
 <button onclick="showPage('orders')">📋<br>অর্ডার</button>
 <button onclick="showPage('contact')">✉️<br>মেসেজ</button>
 <button id="adminNav" class="hidden" onclick="showPage('admin')">⚙️<br>Admin</button>
-</nav>
-
-</div>
-
-<script type="module">
+</nav></div><script type="module">
 
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
@@ -789,6 +664,10 @@ messagingSenderId:"965841120853",
 appId:"1:965841120853:web:7fc6a75769a0fdfbd0eedc",
 measurementId:"G-N325EFWEXN"
 };
+
+/* TELEGRAM NOTIFICATION URL */
+
+const TELEGRAM_WEB_APP_URL="https://script.google.com/macros/s/AKfycbzTZv00f1p-upXOolQWMX5NI5HgHbf6hfxd5ZrDhSaZuybpYumCFatfBL6thK4siU9LNA/exec";
 
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
@@ -1273,6 +1152,8 @@ paymentNumbers[selectedPaymentMethod]);
 
 };
 
+/* SUBMIT PAYMENT + TELEGRAM NOTIFICATION */
+
 window.submitPayment=async()=>{
 
 if(!pendingOffer||!selectedPaymentMethod)return;
@@ -1290,6 +1171,8 @@ btn.disabled=true;
 btn.innerText="জমা হচ্ছে...";
 
 try{
+
+/* প্রথমে Firestore-এ অর্ডার জমা হবে */
 
 await addDoc(collection(db,"orders"),{
 
@@ -1311,6 +1194,52 @@ status:"Pending",
 createdAt:serverTimestamp()
 
 });
+
+/* এরপর Firebase ID Token নিয়ে Telegram-এ পাঠানো হবে */
+
+try{
+
+const currentUser=auth.currentUser;
+
+if(currentUser){
+
+const idToken=await currentUser.getIdToken();
+
+await fetch(TELEGRAM_WEB_APP_URL,{
+
+method:"POST",
+mode:"no-cors",
+
+headers:{
+"Content-Type":"text/plain;charset=utf-8"
+},
+
+body:JSON.stringify({
+
+idToken:idToken,
+
+order:{
+phone:pendingPhone,
+offer:pendingOffer.name,
+operator:pendingOffer.operator,
+price:Number(pendingOffer.price),
+paymentMethod:selectedPaymentMethod,
+senderLast4:last4
+}
+
+})
+
+});
+
+}
+
+}catch(notificationError){
+
+console.error("Telegram notification error:",notificationError);
+
+}
+
+/* অর্ডার সফলভাবে জমা হয়েছে */
 
 $("paymentPanel").classList.add("hidden");
 $("senderLast4").value="";
@@ -1422,15 +1351,9 @@ return `
 
 ${x.reply?`<br><b>আগের উত্তর:</b> ${esc(x.reply)}`:""}
 
-<textarea id="reply_${d.id}" placeholder="কাস্টমারকে উত্তর লিখুন">${esc(x.reply||"")}</textarea>
-
-<button onclick="replyMessage('${d.id}')">
+<textarea id="reply_${d.id}" placeholder="কাস্টমারকে উত্তর লিখুন">${esc(x.reply||"")}</textarea><button onclick="replyMessage('${d.id}')">
 উত্তর পাঠান
-</button>
-
-</div>
-
-`;
+</button></div>`;
 
 }).join("")||"কোনো মেসেজ নেই।";
 
@@ -1444,9 +1367,7 @@ const x=d.data();
 
 return `
 
-<div class="entry">
-
-<b>📦 ${esc(x.offer)}</b>
+<div class="entry"><b>📦 ${esc(x.offer)}</b>
 
 <br>অর্ডার আইডি: ${esc(d.id)}
 <br>কাস্টমারের নম্বর: ${esc(x.phone)}
@@ -1455,9 +1376,7 @@ return `
 <br>মূল প্রাইস: ৳${money(x.originalPrice??x.price)}
 <br>অফার প্রাইস: <b>৳${money(x.price)}</b>
 
-<hr>
-
-<b>💳 পেমেন্ট তথ্য</b>
+<hr><b>💳 পেমেন্ট তথ্য</b>
 
 <br>মাধ্যম: ${esc(x.paymentMethod||"পুরোনো অর্ডার")}
 <br>পেমেন্ট নম্বরের শেষ ৪ সংখ্যা: <b>${esc(x.senderLast4||"-")}</b>
@@ -1468,29 +1387,17 @@ return `
 
 <span class="tag ${statusClass(x.status)}">
 ${esc(statusLabel(x.status))}
-</span>
-
-<br><br>
+</span><br><br>
 
 <button class="orange" onclick="setOrderStatus('${d.id}','Processing')">
 ⏳ প্রসেসিং
-</button>
-
-<button onclick="setOrderStatus('${d.id}','Successful')">
+</button><button onclick="setOrderStatus('${d.id}','Successful')">
 ✅ টাকা যাচাই করে MB পাঠানো হয়েছে
-</button>
-
-<button class="red" onclick="setOrderStatus('${d.id}','Cancelled')">
+</button><button class="red" onclick="setOrderStatus('${d.id}','Cancelled')">
 ❌ বাতিল
-</button>
-
-<button class="red" onclick="deleteOrder('${d.id}')">
+</button><button class="red" onclick="deleteOrder('${d.id}')">
 🗑️ স্থায়ীভাবে ডিলিট
-</button>
-
-</div>
-
-`;
+</button></div>`;
 
 }).join("")||"কোনো অর্ডার নেই।";
 
@@ -1671,18 +1578,14 @@ allowedOperators.includes(o.operator)
 
 $("adminOfferList").innerHTML=adminOffers.map(o=>`
 
-<div class="entry">
-
-<b>${esc(o.name)}</b> · ${esc(o.operator)}
+<div class="entry"><b>${esc(o.name)}</b> · ${esc(o.operator)}
 
 <br>মূল প্রাইস: ৳${money(o.originalPrice??o.price)}
 <br>অফার প্রাইস: <b>৳${money(o.price)}</b>
 
 <br>মেয়াদ: ${esc(o.validity)}
 
-<br>
-
-<span class="tag ${o.active===false?"cancel":"success"}">
+<br><span class="tag ${o.active===false?"cancel":"success"}">
 ${o.active===false?"বাতিল / বন্ধ":"চালু আছে"}
 </span>
 
@@ -1690,16 +1593,12 @@ ${o.active===false?"বাতিল / বন্ধ":"চালু আছে"}
 
 <button class="orange" onclick="editOffer('${o.id}')">
 ✏️ এডিট করুন
-</button>
-
-${o.active===false
-?`<button onclick="restoreOffer('${o.id}')">♻️ আবার চালু করুন</button>`
-:`<button class="red" onclick="removeOffer('${o.id}')">❌ অফার বাতিল করুন</button>`
+</button>${o.active===false
+?"<button onclick="restoreOffer('${o.id}')">♻️ আবার চালু করুন</button>"
+:"<button class="red" onclick="removeOffer('${o.id}')">❌ অফার বাতিল করুন</button>"
 }
 
-</div>
-
-`).join("")||"কোনো অফার নেই।";
+</div>`).join("")||"কোনো অফার নেই।";
 
 }
 
