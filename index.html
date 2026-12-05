@@ -112,10 +112,7 @@ box-shadow:0 4px 12px #073d2809;
 transition:.2s
 }
 
-.operator:active{
-transform:scale(.96);
-background:var(--mint)
-}
+.operator:active{transform:scale(.96);background:var(--mint)}
 
 .operator-logo{
 width:100px;
@@ -124,11 +121,7 @@ object-fit:contain;
 display:block
 }
 
-.operator-name{
-font-size:14px;
-font-weight:750;
-color:#173629
-}
+.operator-name{font-size:14px;font-weight:750;color:#173629}
 
 .notice-box{
 width:100%;
@@ -138,7 +131,7 @@ background:#eaf7ef;
 border:1px solid #cce9d7;
 border-radius:10px;
 padding:11px 0;
-margin-bottom:12px;
+margin-bottom:12px
 }
 
 .notice-text{
@@ -148,7 +141,7 @@ padding-left:100%;
 animation:noticeMove 18s linear infinite;
 font-size:14px;
 font-weight:700;
-color:#087b4e;
+color:#087b4e
 }
 
 @keyframes noticeMove{
@@ -205,10 +198,7 @@ margin-bottom:3px;
 line-height:1.45
 }
 
-.offer-operator{
-font-size:14px;
-opacity:.95
-}
+.offer-operator{font-size:14px;opacity:.95}
 
 .offer-price-area{
 position:absolute;
@@ -229,11 +219,7 @@ text-decoration:line-through;
 text-decoration-thickness:2px
 }
 
-.offer-price{
-font-size:23px;
-font-weight:900;
-color:white
-}
+.offer-price{font-size:23px;font-weight:900;color:white}
 
 .offer-type{
 position:absolute;
@@ -263,11 +249,7 @@ z-index:2;
 padding:7px
 }
 
-.offer-logo-box img{
-width:100%;
-height:100%;
-object-fit:contain
-}
+.offer-logo-box img{width:100%;height:100%;object-fit:contain}
 
 .offer-buy{
 position:absolute;
@@ -282,21 +264,10 @@ color:#063d2b;
 font-weight:800
 }
 
-.offer.gp{
-background:linear-gradient(115deg,#087acb,#49a9ff 65%,#4d91c7)
-}
-
-.offer.banglalink{
-background:linear-gradient(115deg,#e85b00,#ff9b31 65%,#b66b35)
-}
-
-.offer.robi{
-background:linear-gradient(115deg,#bd0029,#ed315d 65%,#9b3450)
-}
-
-.offer.airtel{
-background:linear-gradient(115deg,#5722a7,#9b55e9 65%,#673b9d)
-}
+.offer.gp{background:linear-gradient(115deg,#087acb,#49a9ff 65%,#4d91c7)}
+.offer.banglalink{background:linear-gradient(115deg,#e85b00,#ff9b31 65%,#b66b35)}
+.offer.robi{background:linear-gradient(115deg,#bd0029,#ed315d 65%,#9b3450)}
+.offer.airtel{background:linear-gradient(115deg,#5722a7,#9b55e9 65%,#673b9d)}
 
 .entry{
 background:white;
@@ -395,11 +366,7 @@ margin:12px 0;
 line-height:1.9
 }
 
-.receiver strong{
-font-size:20px;
-color:#087b4e
-}
-
+.receiver strong{font-size:20px;color:#087b4e}
 .copy-btn{padding:7px 12px;font-size:12px}
 
 .payment-note{
@@ -412,12 +379,7 @@ line-height:1.7;
 margin:12px 0
 }
 
-#authScreen{
-max-width:500px;
-margin:25px auto;
-padding:15px
-}
-
+#authScreen{max-width:500px;margin:25px auto;padding:15px}
 #authScreen .card{padding:22px}
 #authScreen h2{font-size:20px}
 #authMessage{line-height:1.7}
@@ -470,10 +432,7 @@ text-shadow:0 0 20px #f4d68b;
 animation:starGlow 1.8s ease-in-out infinite alternate
 }
 
-#welcomeSplash.hide{
-opacity:0;
-visibility:hidden
-}
+#welcomeSplash.hide{opacity:0;visibility:hidden}
 
 .welcomeContent{
 position:relative;
@@ -519,7 +478,7 @@ from{opacity:.5;transform:scale(.85) rotate(0deg)}
 to{opacity:1;transform:scale(1.15) rotate(25deg)}
 }
 
-/* WHATSAPP BUTTON - ADDED */
+/* WHATSAPP BUTTON */
 .whatsapp-float{
 position:fixed;
 right:18px;
@@ -533,11 +492,49 @@ align-items:center;
 justify-content:center;
 box-shadow:0 4px 14px #0003;
 z-index:9999;
-text-decoration:none;
+text-decoration:none
 }
 
-.whatsapp-float:active{
-transform:scale(.92);
+.whatsapp-float:active{transform:scale(.92)}
+
+/* ADMIN OPERATOR FILTER */
+.admin-operator-filter{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:9px;
+margin:12px 0
+}
+
+.admin-filter-btn{
+background:#eaf5ee;
+color:#063d2b;
+border:2px solid #d9eee0;
+padding:12px 7px;
+border-radius:12px;
+font-size:13px;
+font-weight:750
+}
+
+.admin-filter-btn.active{
+background:#087b4e;
+color:white;
+border-color:#087b4e;
+box-shadow:0 3px 10px #087b4e30
+}
+
+.admin-filter-btn:active{transform:scale(.97)}
+
+.admin-filter-all{
+grid-column:1/-1
+}
+
+#adminFilterLabel{
+background:#eaf7ef;
+padding:10px;
+border-radius:10px;
+margin:10px 0;
+color:#087b4e;
+font-weight:700
 }
 </style>
 </head>
@@ -709,6 +706,7 @@ transform:scale(.92);
 <hr>
 
 <h2>➕ নতুন অফার যোগ করুন</h2>
+
 <select id="newOperator">
 <option value="GP">GP</option>
 <option value="Banglalink">Banglalink</option>
@@ -727,7 +725,49 @@ transform:scale(.92);
 <input id="newOfferValidity" placeholder="মেয়াদ">
 <button onclick="addOffer()">অফার যোগ করুন</button>
 
-<h2 style="margin-top:18px">📦 অফার পরিচালনা</h2>
+<h2 style="margin-top:18px">📦 অপারেটর অনুযায়ী অফার পরিচালনা</h2>
+
+<!-- ADMIN OPERATOR FILTER BUTTONS -->
+<div class="admin-operator-filter">
+
+<button type="button"
+class="admin-filter-btn admin-filter-all active"
+onclick="filterAdminOffers('all')">
+📦 সব অপারেটরের অফার
+</button>
+
+<button type="button"
+class="admin-filter-btn"
+onclick="filterAdminOffers('GP')">
+<img src="./operator-logos/gp.svg" alt="" style="width:23px;height:18px;object-fit:contain;vertical-align:middle">
+GP / গ্রামীণফোন
+</button>
+
+<button type="button"
+class="admin-filter-btn"
+onclick="filterAdminOffers('Banglalink')">
+<img src="./operator-logos/banglalink.svg" alt="" style="width:23px;height:18px;object-fit:contain;vertical-align:middle">
+বাংলালিংক
+</button>
+
+<button type="button"
+class="admin-filter-btn"
+onclick="filterAdminOffers('Robi')">
+<img src="./operator-logos/robi.svg" alt="" style="width:23px;height:18px;object-fit:contain;vertical-align:middle">
+রবি
+</button>
+
+<button type="button"
+class="admin-filter-btn"
+onclick="filterAdminOffers('Airtel')">
+<img src="./operator-logos/airtel.svg" alt="" style="width:23px;height:18px;object-fit:contain;vertical-align:middle">
+এয়ারটেল
+</button>
+
+</div>
+
+<p id="adminFilterLabel">📦 বর্তমানে সব অপারেটরের অফার দেখানো হচ্ছে।</p>
+
 <div id="adminOfferList"></div>
 
 <h2 style="margin-top:18px">📢 নোটিশ পরিবর্তন</h2>
@@ -754,28 +794,13 @@ transform:scale(.92);
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
 import {
-getAuth,
-onAuthStateChanged,
-GoogleAuthProvider,
-signInWithPopup,
-setPersistence,
-browserLocalPersistence
+getAuth,onAuthStateChanged,GoogleAuthProvider,
+signInWithPopup,setPersistence,browserLocalPersistence
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 import {
-getFirestore,
-collection,
-addDoc,
-getDoc,
-query,
-orderBy,
-onSnapshot,
-doc,
-setDoc,
-updateDoc,
-deleteDoc,
-where,
-serverTimestamp
+getFirestore,collection,addDoc,getDoc,query,orderBy,
+onSnapshot,doc,setDoc,updateDoc,deleteDoc,where,serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig={
@@ -806,6 +831,9 @@ let pendingPhone="";
 let selectedPaymentMethod="";
 let unsubs=[];
 let appStarted=false;
+
+/* NEW: ADMIN OFFER FILTER */
+let adminOfferFilter="all";
 
 const ADMIN_PIN="FN2026";
 const ADMIN_EMAIL="faiyaazfahim608@gmail.com";
@@ -896,16 +924,13 @@ await setDoc(userRef,profileData);
 message.innerText="লগইন সফল হয়েছে।";
 
 }catch(e){
-
 console.error(e);
 let errorText=e.message;
 
 if(e.code==="auth/popup-closed-by-user")
 errorText="লগইন সম্পন্ন হওয়ার আগেই উইন্ডো বন্ধ হয়েছে। আবার চেষ্টা করুন।";
-
 else if(e.code==="auth/unauthorized-domain")
 errorText="Firebase Authentication-এ আপনার ওয়েবসাইটের ডোমেইন অনুমোদন করতে হবে।";
-
 else if(e.code==="auth/popup-blocked")
 errorText="ব্রাউজার পপআপ বন্ধ করেছে। পপআপ অনুমোদন করে আবার চেষ্টা করুন।";
 
@@ -929,8 +954,8 @@ if(isGoogleUser){
 
 uid=user.uid;
 
-isAdmin=user.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase()
-&&user.emailVerified===true;
+isAdmin=user.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase() &&
+user.emailVerified===true;
 
 $("adminNav").classList.toggle("hidden",!isAdmin);
 $("authScreen").classList.add("hidden");
@@ -977,9 +1002,8 @@ renderAdminOffers();
 });
 
 watch(doc(db,"settings","notice"),s=>{
-$("notice").innerText=s.exists()
-?s.data().text
-:"FN Telecom-এ আপনাকে স্বাগতম।";
+$("notice").innerText=s.exists()?
+s.data().text:"FN Telecom-এ আপনাকে স্বাগতম।";
 });
 
 watch(query(collection(db,"orders"),where("sessionId","==",uid)),s=>{
@@ -993,24 +1017,20 @@ myOrders.sort((a,b)=>
 $("orderStatus").innerHTML=myOrders.map(x=>`
 
 <div class="entry">
-
 <b>📦 ${esc(x.offer)}</b>
-
 <span class="tag ${statusClass(x.status)}">
 ${esc(statusLabel(x.status))}
 </span>
-
 <br>
 <span class="hint">অর্ডার আইডি: ${esc(x.id)}</span>
-
-<br>মোবাইল নম্বর: ${esc(x.phone)}
+<br>
+মোবাইল নম্বর: ${esc(x.phone)}
 <br>অপারেটর: ${esc(x.operator)}
 <br>মূল প্রাইস: ৳${money(x.originalPrice??x.price)}
 <br>অফার প্রাইস: <b>৳${money(x.price)}</b>
 <br>পেমেন্ট মাধ্যম: ${esc(x.paymentMethod||"-")}
 <br>পেমেন্ট নম্বরের শেষ ৪ সংখ্যা: ${esc(x.senderLast4||"-")}
 <br>পেমেন্ট যাচাই: ${esc(x.paymentStatus||"যাচাই অপেক্ষমাণ")}
-
 </div>
 
 `).join("")||"এখনো কোনো অর্ডার করা হয়নি।";
@@ -1028,17 +1048,13 @@ mine.sort((a,b)=>
 $("myReplies").innerHTML=mine.map(x=>`
 
 <div class="entry">
-
 <b>আপনার মেসেজ:</b> ${esc(x.message)}
-
 <br>
 <span class="tag">${esc(x.status||"পাঠানো হয়েছে")}</span>
-
-${x.reply
-?`<br><b>অ্যাডমিনের উত্তর:</b> ${esc(x.reply)}`
-:"<br><span class='hint'>উত্তরের অপেক্ষায়...</span>"
+${x.reply?
+`<br><b>অ্যাডমিনের উত্তর:</b> ${esc(x.reply)}`:
+"<br><span class='hint'>উত্তরের অপেক্ষায়...</span>"
 }
-
 </div>
 
 `).join("")||"এখনো কোনো মেসেজ পাঠাননি।";
@@ -1070,9 +1086,7 @@ window.pickOperator=op=>{
 if(!allowedOperators.includes(op))return;
 
 $("filter").value=op;
-
 showPage("offers");
-
 renderOffers();
 
 };
@@ -1091,6 +1105,7 @@ if(hasData)return "Data";
 if(hasMinute)return "Minute";
 
 return "Offer";
+
 }
 
 /* OFFER CARD */
@@ -1113,25 +1128,15 @@ return `
 <div class="offer-type">${type}</div>
 
 <div class="offer-content">
-
 <strong>${esc(o.name)}</strong>
-
 <div class="offer-operator">
 ${esc(operator)} · ${esc(o.validity)}
 </div>
-
 </div>
 
 <div class="offer-price-area">
-
-<span class="offer-old-price">
-৳${money(oldPrice)}
-</span>
-
-<span class="offer-price">
-৳${money(salePrice)}
-</span>
-
+<span class="offer-old-price">৳${money(oldPrice)}</span>
+<span class="offer-price">৳${money(salePrice)}</span>
 </div>
 
 <div class="offer-logo-box">
@@ -1161,9 +1166,7 @@ allowedOperators.includes(o.operator)&&
 );
 
 $("offerList").innerHTML=
-`<div class="offer-list">${
-filtered.map(offerCard).join("")
-}</div>`;
+`<div class="offer-list">${filtered.map(offerCard).join("")}</div>`;
 
 if(!filtered.length){
 $("offerList").innerHTML="কোনো অফার নেই।";
@@ -1179,9 +1182,9 @@ const popular=offers.filter(o=>
 o.active!==false&&allowedOperators.includes(o.operator)
 ).slice(0,3);
 
-$("homeOffers").innerHTML=popular.length
-?`<div class="offer-list">${popular.map(offerCard).join("")}</div>`
-:"এখনো কোনো অফার যোগ করা হয়নি।";
+$("homeOffers").innerHTML=popular.length?
+`<div class="offer-list">${popular.map(offerCard).join("")}</div>`:
+"এখনো কোনো অফার যোগ করা হয়নি।";
 
 }
 
@@ -1190,7 +1193,6 @@ $("homeOffers").innerHTML=popular.length
 window.placeOrder=id=>{
 
 const o=offers.find(x=>x.id===id&&x.active!==false);
-
 const phone=$("mobile").value.trim();
 
 if(!o||!allowedOperators.includes(o.operator)){
@@ -1245,7 +1247,6 @@ document.querySelectorAll(".pay-option")[index]
 .classList.add("selected");
 
 $("receiverNumber").innerText=paymentNumbers[method];
-
 $("paymentAmount").innerText="৳"+money(pendingOffer.price);
 
 $("paymentDetails").classList.remove("hidden");
@@ -1304,8 +1305,10 @@ validity:pendingOffer.validity,
 paymentMethod:selectedPaymentMethod,
 receiverNumber:paymentNumbers[selectedPaymentMethod],
 senderLast4:last4,
+
 paymentStatus:"Verification Pending",
 status:"Pending",
+
 createdAt:serverTimestamp()
 
 });
@@ -1398,6 +1401,8 @@ renderAdminOffers();
 
 };
 
+/* ADMIN DATA */
+
 function loadAdmin(){
 
 if(!isAdmin||!adminUnlocked)return;
@@ -1458,12 +1463,13 @@ return `
 <b>💳 পেমেন্ট তথ্য</b>
 
 <br>মাধ্যম: ${esc(x.paymentMethod||"পুরোনো অর্ডার")}
-<br>পেমেন্ট নম্বরের শেষ ৪ সংখ্যা: <b>${esc(x.senderLast4||"-")}</b>
+<br>পেমেন্ট নম্বরের শেষ ৪ সংখ্যা:
+<b>${esc(x.senderLast4||"-")}</b>
+
 <br>যে নম্বরে পাঠিয়েছে: ${esc(x.receiverNumber||"-")}
 <br>পেমেন্ট যাচাই: ${esc(x.paymentStatus||"-")}
 
 <br>অর্ডারের অবস্থা:
-
 <span class="tag ${statusClass(x.status)}">
 ${esc(statusLabel(x.status))}
 </span>
@@ -1619,13 +1625,17 @@ original<=0||
 price<=0||
 !validity
 ){
+
 alert("সব তথ্য সঠিকভাবে পূরণ করুন।");
 return;
+
 }
 
 if(price>original){
+
 alert("অফার প্রাইস মূল প্রাইসের চেয়ে বেশি হতে পারবে না।");
 return;
+
 }
 
 try{
@@ -1657,6 +1667,52 @@ alert("অফার যোগ করা যায়নি: "+e.message);
 
 };
 
+/* NEW: ADMIN OPERATOR FILTER */
+
+window.filterAdminOffers=operator=>{
+
+if(!isAdmin||!adminUnlocked)return;
+
+if(operator!=="all"&&!allowedOperators.includes(operator)){
+return;
+}
+
+adminOfferFilter=operator;
+
+const labels={
+all:"📦 বর্তমানে সব অপারেটরের অফার দেখানো হচ্ছে।",
+GP:"📡 বর্তমানে গ্রামীণফোন (GP)-এর অফার দেখানো হচ্ছে।",
+Banglalink:"📡 বর্তমানে বাংলালিংক-এর অফার দেখানো হচ্ছে।",
+Robi:"📡 বর্তমানে রবি-এর অফার দেখানো হচ্ছে।",
+Airtel:"📡 বর্তমানে এয়ারটেল-এর অফার দেখানো হচ্ছে।"
+};
+
+$("adminFilterLabel").innerText=labels[operator]||labels.all;
+
+/* BUTTON ACTIVE STATE */
+
+document.querySelectorAll(".admin-filter-btn").forEach(btn=>{
+btn.classList.remove("active");
+});
+
+const buttons=document.querySelectorAll(".admin-filter-btn");
+
+const index={
+all:0,
+GP:1,
+Banglalink:2,
+Robi:3,
+Airtel:4
+}[operator];
+
+if(buttons[index]){
+buttons[index].classList.add("active");
+}
+
+renderAdminOffers();
+
+};
+
 /* ADMIN OFFER LIST */
 
 function renderAdminOffers(){
@@ -1664,7 +1720,8 @@ function renderAdminOffers(){
 if(!isAdmin||!adminUnlocked)return;
 
 const adminOffers=offers.filter(o=>
-allowedOperators.includes(o.operator)
+allowedOperators.includes(o.operator)&&
+(adminOfferFilter==="all"||o.operator===adminOfferFilter)
 );
 
 $("adminOfferList").innerHTML=adminOffers.map(o=>`
@@ -1675,7 +1732,6 @@ $("adminOfferList").innerHTML=adminOffers.map(o=>`
 
 <br>মূল প্রাইস: ৳${money(o.originalPrice??o.price)}
 <br>অফার প্রাইস: <b>৳${money(o.price)}</b>
-
 <br>মেয়াদ: ${esc(o.validity)}
 
 <br>
@@ -1690,14 +1746,23 @@ ${o.active===false?"বাতিল / বন্ধ":"চালু আছে"}
 ✏️ এডিট করুন
 </button>
 
-${o.active===false
-?`<button onclick="restoreOffer('${o.id}')">♻️ আবার চালু করুন</button>`
-:`<button class="red" onclick="removeOffer('${o.id}')">❌ অফার বাতিল করুন</button>`
+${o.active===false?
+
+`<button onclick="restoreOffer('${o.id}')">
+♻️ আবার চালু করুন
+</button>`
+
+:
+
+`<button class="red" onclick="removeOffer('${o.id}')">
+❌ অফার বাতিল করুন
+</button>`
+
 }
 
 </div>
 
-`).join("")||"কোনো অফার নেই।";
+`).join("")||"এই অপারেটরের কোনো অফার নেই।";
 
 }
 
@@ -1718,12 +1783,14 @@ const oldPrice=prompt(
 "অফারের নতুন মূল প্রাইস লিখুন:",
 o.originalPrice??o.price
 );
+
 if(oldPrice===null)return;
 
 const price=prompt(
 "অফারের নতুন অফার প্রাইস লিখুন:",
 o.price
 );
+
 if(price===null)return;
 
 const validity=prompt("অফারের নতুন মেয়াদ লিখুন:",o.validity);
@@ -1875,7 +1942,6 @@ const installBtn=document.getElementById("installBtn");
 window.addEventListener("beforeinstallprompt",event=>{
 
 event.preventDefault();
-
 deferredPrompt=event;
 
 if(installBtn){
@@ -1895,7 +1961,6 @@ deferredPrompt.prompt();
 await deferredPrompt.userChoice;
 
 deferredPrompt=null;
-
 installBtn.style.display="none";
 
 });
@@ -1942,7 +2007,8 @@ window.addEventListener("load",showWelcomeSplash,{once:true});
 
 </script>
 
-<!-- WHATSAPP BUTTON - ADDED -->
+<!-- WHATSAPP BUTTON -->
+
 <a href="https://wa.me/8801640592773"
 target="_blank"
 rel="noopener"
